@@ -1185,6 +1185,16 @@ Item {
         tasksModel.requestActivate(taskIndex)
     }
 
+    function toggleTaskRow(row) {
+        const taskIndex = tasksModel.index(row, 0)
+        if (!taskIndex.valid
+                || !tasksModel.data(taskIndex, TaskManager.AbstractTasksModel.IsMinimizable)) {
+            return false
+        }
+        tasksModel.requestToggleMinimized(taskIndex)
+        return true
+    }
+
     function activatePreferredTaskRow(rows) {
         if (!rows || rows.length === 0) {
             return

@@ -131,6 +131,21 @@ Item {
             ? dockItemContainer.layoutController.dragStartDistance : 10
     property int persistentModelIndex: -1
     property bool suppressClickAfterReorder: false
+    property bool suppressClickAfterTaskPressActivation: false
+    property bool suppressTaskPreviewUntilHoverExit: false
+    property bool taskPreviewWasOpenForItem: false
+    readonly property bool taskPreviewOpenForItem: {
+        const coordinator = taskPopupCoordinator
+        return !!(coordinator && coordinator.taskWindowsDialogRef
+            && (coordinator.taskWindowsDialogRef.visible
+                || coordinator.taskWindowsDialogRef.preparingToShow)
+            && coordinator.taskPopupVisualParent === dockItemContainer)
+    }
+    onTaskPreviewOpenForItemChanged: {
+        if (taskPreviewOpenForItem) {
+            dockItemContainer.taskPreviewWasOpenForItem = true
+        }
+    }
     property bool persistentReorderInteractionResetPending: false
     property bool taskPopupTracksVisualArea: false
     property real entryOpacity: 1.0
@@ -183,6 +198,7 @@ Item {
         ? mediaDockItem.currentMainAxisLength
         : mediaMainAxisLength
     property var layoutController: parent
+    property var taskPopupCoordinator: null
     property int highQualityIconSize: {
         const targetSize = Math.ceil(iconSize * Math.max(1.0, hoverScaleSetting))
         if (targetSize <= iconSize) {
@@ -1716,6 +1732,10 @@ Item {
         }
         
         onContainsMouseChanged: {
+            if (!containsMouse) {
+                dockItemContainer.suppressTaskPreviewUntilHoverExit = false
+                dockItemContainer.taskPreviewWasOpenForItem = false
+            }
             if (dockItemContainer.separatorItem || dockItemContainer.spacerItem || dockItemContainer.itemType === "calendar") {
                 if (!containsMouse && dockItemContainer.layoutController.hoveredIndex === dockItemContainer.itemIndex) {
                     dockItemContainer.layoutController.hoveredIndex = -1
@@ -1769,6 +1789,24 @@ Item {
         }
 
         onPressed: function(mouse) {
+            dockItemContainer.suppressClickAfterTaskPressActivation = false
+            if (mouse.button === Qt.LeftButton
+                    && dockItemContainer.itemType === "app"
+                    && dockItemContainer.taskPopupCoordinator) {
+                dockItemContainer.suppressTaskPreviewUntilHoverExit = true
+                dockItemContainer.taskPopupCoordinator.cancelPendingTaskWindowsPopup(
+                    dockItemContainer)
+            }
+            if (mouse.button === Qt.LeftButton
+                    && (dockItemContainer.taskPreviewOpenForItem
+                        || dockItemContainer.taskPreviewWasOpenForItem)
+                    && !dockItemContainer.persistentReorderActive) {
+                dockItemContainer.suppressTaskPreviewUntilHoverExit = true
+                dockItemContainer.suppressClickAfterTaskPressActivation = true
+                dockItemContainer.activateItem()
+                mouse.accepted = true
+                return
+            }
             if (mouse.button === Qt.LeftButton
                     && dockItemContainer.persistentDirectReorderEnabled
                     && !dockItemContainer.persistentReorderActive) {
@@ -1827,6 +1865,10 @@ Item {
         }
         
         onClicked: function(mouse) {
+            if (dockItemContainer.suppressClickAfterTaskPressActivation) {
+                dockItemContainer.suppressClickAfterTaskPressActivation = false
+                return
+            }
             if (dockItemContainer.suppressClickAfterReorder) {
                 dockItemContainer.suppressClickAfterReorder = false
                 return

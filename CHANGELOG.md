@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Vistas previas de ventanas
+
+- El primer clic sobre un icono con la vista previa abierta activa, restaura o minimiza la ventana según su estado, sin exigir un segundo clic. La vista previa deja de consumir la pulsación y no se reabre hasta que el puntero sale del icono. Las aperturas por teclado, multimedia, desbordamiento y X11 conservan su comportamiento.
+
 ### Apertura de PunchiMenu
 
 - Reducida la primera apertura de PunchiMenu en pantalla completa: la vista construye solo la página visible antes de revelar y difiere las páginas vecinas después del primer fotograma. La medición aislada pasa de 2752–2961 ms a 318–376 ms en frío y de 23 ms a 10–13 ms con la instancia precalentada.
