@@ -80,6 +80,11 @@ Item {
     // resetTaskPopupState(), which runs when the preview dialog hides.
     property bool pendingContextMenuAfterTaskPopupClose: false
     property var pendingContextMenuAfterTaskPopupData: null
+    // A left click on the icon with a preview open must finish the preview exit
+    // before the task action runs. Otherwise the activation request races the
+    // popup teardown.
+    property var pendingTaskActivationCallback: null
+    property int taskPopupActiveRowBeforeShow: -1
     property string mediaHoverMode: "card"
     property bool mediaHoverEnabled: mediaHoverMode !== "none"
     readonly property bool mediaReplacementMode:
@@ -88,6 +93,7 @@ Item {
     property string activeTaskPopupPresentation: "none"
     readonly property bool mediaHoverActive:
         taskPresentationPolicy.isReplacement(activeTaskPopupPresentation)
+    property bool taskPopupAcceptsFocus: true
     property bool pendingTaskPopupKeyboardInvoked: false
     property bool pendingTaskPopupPreviewFallback: true
     property bool pendingTaskPopupRequestValid: false
@@ -182,6 +188,21 @@ Item {
             } else {
                 root.cancelPendingContextMenuAfterTaskPopupClose()
             }
+        }
+    }
+
+    Timer {
+        id: pendingTaskActivationTimer
+        interval: 700
+        repeat: false
+        onTriggered: {
+            if (!root.pendingTaskActivationCallback) {
+                return
+            }
+            if (root.popupDialogActive(root.taskWindowsDialogRef)) {
+                root.hideTaskWindowsDialog()
+            }
+            root.completePendingTaskActivation()
         }
     }
 
@@ -665,6 +686,18 @@ Item {
         }
         taskPopupOpenTimer.stop()
         const popupRows = rows || []
+        if (!root.popupDialogActive(taskWindowsDialogRef)) {
+            root.taskPopupActiveRowBeforeShow = -1
+            if (taskControllerRef
+                    && typeof taskControllerRef.isTaskRowActive === "function") {
+                for (let index = 0; index < popupRows.length; index++) {
+                    if (taskControllerRef.isTaskRowActive(popupRows[index])) {
+                        root.taskPopupActiveRowBeforeShow = popupRows[index]
+                        break
+                    }
+                }
+            }
+        }
         const popupWindows = taskControllerRef.taskWindowsForRows(popupRows)
         const applicationId = taskControllerRef.taskApplicationIdForRows(popupRows)
         const previewAllowed = windowPreviewsEnabled
@@ -689,6 +722,8 @@ Item {
             resetTaskPopupState()
             return
         }
+        taskPopupAcceptsFocus = typeof keyboardInvoked === "undefined"
+            || !!keyboardInvoked
         activeTaskPopupPresentation = presentation
         activeTaskPopupData = {
             "name": appName || "",
@@ -763,6 +798,48 @@ Item {
         closeAllPopups(taskOverflowDialogRef)
         taskOverflowDialogRef.visualParent = preparePopupAnchor(visualParent)
         root.showPopupDialog(taskOverflowDialogRef)
+    }
+
+    function closeTaskPopupThenActivate(callback) {
+        if (typeof callback !== "function"
+                || !root.popupDialogActive(root.taskWindowsDialogRef)) {
+            return false
+        }
+        root.pendingTaskActivationCallback = callback
+        pendingTaskActivationTimer.interval = Math.max(600,
+            Number(taskPopupAnimatedContentRef
+                ? taskPopupAnimatedContentRef.effectiveAnimationDuration : 0) + 250)
+        pendingTaskActivationTimer.restart()
+        const wasVisible = !!(taskWindowsDialogRef && taskWindowsDialogRef.visible)
+        root.closeTaskWindowsPopup(true)
+        if (!wasVisible) {
+            root.completePendingTaskActivation()
+        }
+        return true
+    }
+
+    function completePendingTaskActivation() {
+        pendingTaskActivationTimer.stop()
+        const callback = root.pendingTaskActivationCallback
+        root.pendingTaskActivationCallback = null
+        if (typeof callback === "function") {
+            callback()
+        }
+    }
+
+    function clearTaskPopupActiveRowBeforeShow() {
+        root.taskPopupActiveRowBeforeShow = -1
+    }
+
+    function activateTaskRowsForPreview(rows) {
+        const activeRow = root.taskPopupActiveRowBeforeShow
+        root.clearTaskPopupActiveRowBeforeShow()
+        if (activeRow < 0 || !rows || rows.indexOf(activeRow) === -1
+                || !taskControllerRef
+                || typeof taskControllerRef.toggleTaskRow !== "function") {
+            return false
+        }
+        return taskControllerRef.toggleTaskRow(activeRow)
     }
 
     function cancelPendingContextMenuAfterTaskPopupClose() {
@@ -908,6 +985,7 @@ Item {
         pendingTaskPopupPreviewFallback = true
         pendingTaskPopupRequestValid = false
         pendingTaskPopupAwaitingMediaResolution = false
+        taskPopupAcceptsFocus = true
         activeTaskPopupPresentation = "none"
         taskPopupUsesStableAnchor = false
         if (stableTaskPopupAnchorRef

@@ -3472,6 +3472,7 @@ PlasmoidItem {
                         required property var modelData
                         required property int index
                         layoutController: dockLayout
+                        taskPopupCoordinator: popupCoordinator
                         clickCollisionController: dockLayout.clickCollision
                         Layout.column: dockGeometry.verticalPanel
                             ? 0 : root.persistentVisualIndex(dockItemDelegate.index)
@@ -3717,8 +3718,21 @@ PlasmoidItem {
                                 popupCoordinator.closeAllPopups(null)
                                 root.toggleControlCenter(dockItemDelegate)
                             } else {
+                                const previewRows = taskState.rows || []
+                                const activation = function() {
+                                    if (popupCoordinator.activateTaskRowsForPreview(
+                                            previewRows)) {
+                                        return
+                                    }
+                                    dockItemsController.handleDockItemActivation(
+                                        dockItemDelegate.modelData,
+                                        dockItemDelegate)
+                                }
+                                if (popupCoordinator.closeTaskPopupThenActivate(activation)) {
+                                    return
+                                }
                                 popupCoordinator.closeAllPopups(null)
-                                dockItemsController.handleDockItemActivation(dockItemDelegate.modelData, dockItemDelegate)
+                                activation()
                             }
                         }
                         onMiddleClicked: dockItemsController.handleDockItemMiddleClick(
@@ -3779,6 +3793,9 @@ PlasmoidItem {
                             }
                         }
                         onHoverEntered: function(visualParent) {
+                            if (dockItemDelegate.suppressTaskPreviewUntilHoverExit) {
+                                return
+                            }
                             if ((dockConfig.mediaControlsOnHover || dockConfig.windowPreviewStyle !== "none")
                                     && taskState.count > 0) {
                                 popupCoordinator.scheduleTaskWindowsPopup(dockItemDelegate.modelData.name || "",
@@ -3801,6 +3818,7 @@ PlasmoidItem {
                     delegate: DockItem {
                         id: taskDockItemDelegate
                         layoutController: dockLayout
+                        taskPopupCoordinator: popupCoordinator
                         clickCollisionController: dockLayout.clickCollision
                         required property var modelData
                         required property int index
@@ -3937,12 +3955,24 @@ PlasmoidItem {
                         // qmllint enable unqualified
 
                         onItemClicked: function() {
-                            popupCoordinator.closeAllPopups(null)
-                            if (taskData.count > 1) {
-                                taskController.activatePreferredTaskRow(taskData.rows)
-                            } else if (taskData.firstRow >= 0) {
-                                taskController.activateTaskRow(taskData.firstRow)
+                            const taskCount = taskData.count
+                            const firstRow = taskData.firstRow
+                            const rows = taskData.rows || []
+                            const activation = function() {
+                                if (popupCoordinator.activateTaskRowsForPreview(rows)) {
+                                    return
+                                }
+                                if (taskCount > 1) {
+                                    taskController.activatePreferredTaskRow(rows)
+                                } else if (firstRow >= 0) {
+                                    taskController.activateTaskRow(firstRow)
+                                }
                             }
+                            if (popupCoordinator.closeTaskPopupThenActivate(activation)) {
+                                return
+                            }
+                            popupCoordinator.closeAllPopups(null)
+                            activation()
                         }
                         onMiddleClicked: dockItemsController.handleDockItemMiddleClick(
                             modelData)
@@ -3964,6 +3994,9 @@ PlasmoidItem {
                                 taskData.rows, "dynamic", -1)
                         }
                         onHoverEntered: function(visualParent) {
+                            if (taskDockItemDelegate.suppressTaskPreviewUntilHoverExit) {
+                                return
+                            }
                             if ((dockConfig.mediaControlsOnHover || dockConfig.windowPreviewStyle !== "none")
                                     && taskData.count > 0) {
                                 popupCoordinator.scheduleTaskWindowsPopup(itemName,
@@ -4879,6 +4912,8 @@ PlasmoidItem {
             flags: isX11Session
                 ? Qt.Popup | Qt.FramelessWindowHint
                 : Qt.Dialog | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
+                    | (popupCoordinator.taskPopupAcceptsFocus
+                        ? 0 : Qt.WindowDoesNotAcceptFocus)
             visible: false
             hideOnWindowDeactivate: true
             backgroundHints: PlasmaCore.Dialog.NoBackground
@@ -4968,6 +5003,7 @@ PlasmoidItem {
                 if (!visible) {
                     taskWindowsPopupContent.showPreviews()
                     popupCoordinator.resetTaskPopupState()
+                    popupCoordinator.completePendingTaskActivation()
                 }
             }
 
@@ -4983,6 +5019,7 @@ PlasmoidItem {
                 // qmllint enable unqualified
                 onCloseAnimationFinished: {
                     taskWindowsDialog.closeSafely()
+                    popupCoordinator.completePendingTaskActivation()
                     popupCoordinator.completePendingContextMenuAfterTaskPopupClose()
                 }
 
@@ -5058,8 +5095,13 @@ PlasmoidItem {
                         // qmllint enable unqualified
 
                         onActivateRequested: function(taskRow) {
-                            taskWindowsDialog.closeSafely()
-                            taskController.activateTaskRow(taskRow)
+                            const activation = function() {
+                                taskController.activateTaskRow(taskRow)
+                            }
+                            if (!popupCoordinator.closeTaskPopupThenActivate(activation)) {
+                                taskWindowsDialog.closeSafely()
+                                activation()
+                            }
                         }
                         onMinimizeWindowRequested: function(taskRow) {
                             taskController.minimizeTaskRow(taskRow)
