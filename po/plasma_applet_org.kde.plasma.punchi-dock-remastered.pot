@@ -7112,3 +7112,78 @@ msgstr ""
 #, sh-printf-format
 msgid "unknown option: %s\\n"
 msgstr ""
+
+#: scripts-user/setup.sh:68
+msgid ""
+"  --check-updates   Fetch the configured Git remote and report whether the "
+"checkout is behind."
+msgstr ""
+
+#: scripts-user/setup.sh:69
+msgid ""
+"  --pull            With --check-updates, run git pull --ff-only when behind."
+msgstr ""
+
+#: scripts-user/setup.sh:101
+#, sh-printf-format
+msgid "Error: could not fetch from %s. Check the network and try again.\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:100
+#, sh-printf-format
+msgid ""
+"Error: the Git checkout has no upstream branch. Set one with: git branch --"
+"set-upstream-to=origin/main %s\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:99
+msgid "Error: update checks require git. Install git and try again."
+msgstr ""
+
+#: scripts-user/setup.sh:103
+#, sh-printf-format
+msgid "Installed version: %s\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:104
+msgid "Installed version: not found"
+msgstr ""
+
+#: scripts-user/setup.sh:102
+#, sh-printf-format
+msgid "Local version: %s\\nRemote version: %s\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:105
+#, sh-printf-format
+msgid "The checkout has %s modified file(s); pulling may conflict.\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:107
+#, sh-printf-format
+msgid ""
+"The checkout is %s commit(s) ahead of %s; no newer remote commit was found."
+"\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:106
+#, sh-printf-format
+msgid "The checkout is %s commit(s) behind %s.\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:108
+#, sh-printf-format
+msgid "The checkout matches %s.\\n"
+msgstr ""
+
+#: scripts-user/setup.sh:110
+msgid "To update, run: ./scripts-user/setup.sh --check-updates --pull"
+msgstr ""
+
+#: scripts-user/setup.sh:67
+msgid "Update check:"
+msgstr ""
+
+#: scripts-user/setup.sh:109
+msgid "Update the checkout now with git pull --ff-only? [y/N]: "
+msgstr ""

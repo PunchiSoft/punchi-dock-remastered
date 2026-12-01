@@ -44,9 +44,22 @@ You can also run non-interactively with CLI flags:
 # Pull the latest source from the configured Git remote
 ./scripts-user/setup.sh --git-update
 
+# Check for upstream updates without modifying the checkout
+./scripts-user/setup.sh --check-updates
+
+# Check, fast-forward when behind, then rebuild and install
+./scripts-user/setup.sh --check-updates --pull
+
 # Uninstall the plasmoid from the current desktop
 ./scripts-user/setup.sh --uninstall
 ```
+
+`--check-updates` fetches the configured Git remote and reports the local,
+remote and installed versions, the commits ahead or behind, and any modified
+tracked files. It does not modify the checkout. `--pull` runs
+`git pull --ff-only` only when the checkout is behind and no tracked files are
+modified, then offers to rebuild and install. Both require a Git checkout with
+an upstream branch.
 
 Choose only one primary action per invocation. Modifiers such as `-j/--jobs/--parallel N`,
 `--no-restart`, and `--yes` can be combined with an applicable action. The assistant detects
@@ -79,6 +92,7 @@ the C++ build toolchain. Each action checks only the commands it actually uses.
 - `setup.sh`: public source-build, install, and restart command.
 - `setup-universal.sh`: installer for an existing package.
 - `lib/setup-localization.sh`: locale detection and gettext integration.
+- `lib/setup-updates.sh`: read-only Git update check and optional fast-forward.
 - `lib/plasma-shell-control.sh`: shared, verified Plasma Shell restart logic.
 - `lib/`: shared packaging and installation implementations; users should not
   invoke these files directly.

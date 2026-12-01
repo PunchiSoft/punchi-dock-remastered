@@ -7710,3 +7710,77 @@ msgstr ""
 #, sh-printf-format
 msgid "unknown option: %s\\n"
 msgstr "unbekannte Option: %s\\n"
+
+#: scripts-user/setup.sh:68
+msgid ""
+"  --check-updates   Fetch the configured Git remote and report whether the "
+"checkout is behind."
+msgstr "  --check-updates   Fragt das konfigurierte Git-Remote ab und meldet, ob der Checkout hinterherhinkt."
+
+#: scripts-user/setup.sh:69
+msgid ""
+"  --pull            With --check-updates, run git pull --ff-only when behind."
+msgstr "  --pull            Mit --check-updates: git pull --ff-only ausführen, wenn Commits fehlen."
+
+#: scripts-user/setup.sh:101
+#, sh-printf-format
+msgid "Error: could not fetch from %s. Check the network and try again.\\n"
+msgstr "Fehler: %s konnte nicht abgefragt werden. Prüfe die Netzwerkverbindung und versuche es erneut.\\n"
+
+#: scripts-user/setup.sh:100
+#, sh-printf-format
+msgid ""
+"Error: the Git checkout has no upstream branch. Set one with: git branch --"
+"set-upstream-to=origin/main %s\\n"
+msgstr "Fehler: Der Git-Checkout hat keinen Upstream-Branch. Lege ihn fest mit: git branch --set-upstream-to=origin/main %s\\n"
+
+#: scripts-user/setup.sh:99
+msgid "Error: update checks require git. Install git and try again."
+msgstr "Fehler: Update-Prüfungen benötigen git. Installiere git und versuche es erneut."
+
+#: scripts-user/setup.sh:103
+msgid "Installed version: %s\\n"
+msgstr "Installierte Version: %s\\n"
+
+#: scripts-user/setup.sh:104
+msgid "Installed version: not found"
+msgstr "Installierte Version: nicht gefunden"
+
+#: scripts-user/setup.sh:102
+#, sh-printf-format
+msgid "Local version: %s\\nRemote version: %s\\n"
+msgstr "Lokale Version: %s\\nRemote-Version: %s\\n"
+
+#: scripts-user/setup.sh:105
+#, sh-printf-format
+msgid "The checkout has %s modified file(s); pulling may conflict.\\n"
+msgstr "Der Checkout hat %s geänderte Datei(en); ein Pull kann Konflikte verursachen.\\n"
+
+#: scripts-user/setup.sh:107
+#, sh-printf-format
+msgid ""
+"The checkout is %s commit(s) ahead of %s; no newer remote commit was found."
+"\\n"
+msgstr "Der Checkout ist %s Commit(s) vor %s; es wurde kein neuerer Remote-Commit gefunden.\\n"
+
+#: scripts-user/setup.sh:106
+#, sh-printf-format
+msgid "The checkout is %s commit(s) behind %s.\\n"
+msgstr "Der Checkout ist %s Commit(s) hinter %s.\\n"
+
+#: scripts-user/setup.sh:108
+#, sh-printf-format
+msgid "The checkout matches %s.\\n"
+msgstr "Der Checkout entspricht %s.\\n"
+
+#: scripts-user/setup.sh:110
+msgid "To update, run: ./scripts-user/setup.sh --check-updates --pull"
+msgstr "Zum Aktualisieren ausführen: ./scripts-user/setup.sh --check-updates --pull"
+
+#: scripts-user/setup.sh:67
+msgid "Update check:"
+msgstr "Update-Prüfung:"
+
+#: scripts-user/setup.sh:109
+msgid "Update the checkout now with git pull --ff-only? [y/N]: "
+msgstr "Checkout jetzt mit git pull --ff-only aktualisieren? [j/N]: "
