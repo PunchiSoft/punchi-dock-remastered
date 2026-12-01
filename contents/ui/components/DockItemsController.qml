@@ -614,7 +614,9 @@ Item {
             "compactBackgroundOpacityPercent": true,
             "compactShowQuickLaunchers": true,
             "fullScreenFolderMaximumColumns": true,
-            "fullScreenFolderMaximumRows": true
+            "fullScreenFolderMaximumRows": true,
+            "fullScreenGridColumns": true,
+            "fullScreenGridRows": true
         }
         const normalizedFieldName = String(fieldName || "")
         if (allowedFields[normalizedFieldName] !== true) {

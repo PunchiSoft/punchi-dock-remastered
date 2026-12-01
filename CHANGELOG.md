@@ -4,6 +4,10 @@
 
 - El primer clic sobre un icono con la vista previa abierta activa, restaura o minimiza la ventana según su estado, sin exigir un segundo clic. La vista previa deja de consumir la pulsación y no se reabre hasta que el puntero sale del icono. Las aperturas por teclado, multimedia, desbordamiento y X11 conservan su comportamiento.
 
+### Rejilla de PunchiMenu
+
+- La rejilla de PunchiMenu en pantalla completa pasa a ser configurable: columnas de 4 a 8 y filas de 3 a 5 por página, con 7 × 5 como valor inicial, es decir, 35 fichas. El ajuste se guarda por elemento y se aplica sin reiniciar Plasma.
+
 ### Apertura de PunchiMenu
 
 - Reducida la primera apertura de PunchiMenu en pantalla completa: la vista construye solo la página visible antes de revelar y difiere las páginas vecinas después del primer fotograma. La medición aislada pasa de 2752–2961 ms a 318–376 ms en frío y de 23 ms a 10–13 ms con la instancia precalentada.

@@ -17,6 +17,8 @@ PunchiMenuSettingsBase {
     required property bool showPageNavigationArrows
     required property string closeButtonPosition
     required property string applicationOrderMode
+    required property int gridColumns
+    required property int gridRows
 
     readonly property var closeButtonPositionOptions: [
         {
@@ -367,6 +369,30 @@ PunchiMenuSettingsBase {
                             text: i18n("%1%", Math.round(
                                 favoriteIconScaleSlider.value))
                         }
+                    }
+
+                    Controls.SpinBox {
+                        Kirigami.FormData.label: i18n(
+                            "Application columns per page:")
+                        from: 4
+                        to: 8
+                        value: root.gridColumns
+                        Accessible.name: i18n(
+                            "Application columns per page in the full screen menu")
+                        onValueModified: root.settingChanged(
+                            "fullScreenGridColumns", value)
+                    }
+
+                    Controls.SpinBox {
+                        Kirigami.FormData.label: i18n(
+                            "Application rows per page:")
+                        from: 3
+                        to: 5
+                        value: root.gridRows
+                        Accessible.name: i18n(
+                            "Application rows per page in the full screen menu")
+                        onValueModified: root.settingChanged(
+                            "fullScreenGridRows", value)
                     }
 
                     Controls.SpinBox {
