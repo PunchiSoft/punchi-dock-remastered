@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Instalador
+
+- El instalador público incorpora `--check-updates` para consultar el remoto Git, las versiones local, remota e instalada y los commits de diferencia sin modificar el checkout. `--pull` ejecuta `git pull --ff-only` cuando corresponde y luego ofrece recompilar e instalar.
+
 ### Vistas previas de ventanas
 
 - El primer clic sobre un icono con la vista previa abierta activa, restaura o minimiza la ventana según su estado, sin exigir un segundo clic. La vista previa deja de consumir la pulsación y no se reabre hasta que el puntero sale del icono. Las aperturas por teclado, multimedia, desbordamiento y X11 conservan su comportamiento.

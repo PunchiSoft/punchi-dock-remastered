@@ -18,6 +18,8 @@ source "$LIB_DIR/qtpaths-resolver.sh"
 source "$LIB_DIR/build-concurrency.sh"
 # shellcheck source=lib/setup-terminal-ui.sh
 source "$LIB_DIR/setup-terminal-ui.sh"
+# shellcheck source=lib/setup-updates.sh
+source "$LIB_DIR/setup-updates.sh"
 if [[ -r "$PROJECT_ROOT/scripts-dev/lib/setup-progress.sh" ]]; then
     # shellcheck source=../scripts-dev/lib/setup-progress.sh
     source "$PROJECT_ROOT/scripts-dev/lib/setup-progress.sh"
@@ -25,6 +27,7 @@ fi
 
 ACTION=""
 ACTION_OPTION=""
+PULL_UPDATES=0
 NO_RESTART=0
 AUTO_YES=0
 TARGET_PACKAGE=""
@@ -60,6 +63,10 @@ Passing a .plasmoid path installs that existing package without compiling the
 source tree. Build dependencies are required only by actions that compile.
 
 Developer validation is available separately through scripts-dev/setup.sh.'
+    printf '\n'
+    punchi_gettext_line 'Update check:'
+    punchi_gettext_line '  --check-updates   Fetch the configured Git remote and report whether the checkout is behind.'
+    punchi_gettext_line '  --pull            With --check-updates, run git pull --ff-only when behind.'
 }
 
 message() {
@@ -89,6 +96,18 @@ message() {
         git_up_to_date)  punchi_gettext_format 'Already up to date: %s.\n' "${1:-unknown}" ;;
         prompt_git_build) punchi_gettext 'Build and install the updated source now? [Y/n]: ' ;;
         git_update_failed) punchi_gettext_line 'Error: Git update failed. Check the remote and your network connection.' >&2 ;;
+        update_check_git_required) punchi_gettext_line 'Error: update checks require git. Install git and try again.' >&2 ;;
+        update_check_no_upstream) punchi_gettext_format 'Error: the Git checkout has no upstream branch. Set one with: git branch --set-upstream-to=origin/main %s\n' "${1:-main}" >&2 ;;
+        update_check_fetch_failed) punchi_gettext_format 'Error: could not fetch from %s. Check the network and try again.\n' "${1:-origin}" >&2 ;;
+        update_check_versions) punchi_gettext_format 'Local version: %s\nRemote version: %s\n' "${1:-unknown}" "${2:-unknown}" ;;
+        update_check_installed) punchi_gettext_format 'Installed version: %s\n' "${1:-unknown}" ;;
+        update_check_installed_none) punchi_gettext_line 'Installed version: not found' ;;
+        update_check_modified) punchi_gettext_format 'The checkout has %s modified file(s); pulling may conflict.\n' "${1:-0}" ;;
+        update_check_behind) punchi_gettext_format 'The checkout is %s commit(s) behind %s.\n' "${1:-0}" "${2:-origin/main}" ;;
+        update_check_ahead) punchi_gettext_format 'The checkout is %s commit(s) ahead of %s; no newer remote commit was found.\n' "${1:-0}" "${2:-origin/main}" ;;
+        update_check_current) punchi_gettext_format 'The checkout matches %s.\n' "${1:-origin/main}" ;;
+        prompt_check_updates_pull) punchi_gettext 'Update the checkout now with git pull --ff-only? [y/N]: ' ;;
+        update_check_pull_hint) punchi_gettext_line 'To update, run: ./scripts-user/setup.sh --check-updates --pull' ;;
         prompt_restart)  punchi_gettext 'Restart Plasma Shell now to apply the changes? [Y/n]: ' ;;
         prompt_uninstall_restart) punchi_gettext 'Restart Plasma Shell now to finish uninstalling? [Y/n]: ' ;;
         prompt_package)  punchi_gettext 'Enter the path to a .plasmoid package: ' ;;
@@ -461,6 +480,9 @@ required_commands_for_action() {
         git_update)
             printf '%s\n' git
             ;;
+        check_updates)
+            printf '%s\n' git
+            ;;
         uninstall|restart_plasma|check_deps)
             ;;
         *)
@@ -778,6 +800,14 @@ parse_args() {
                 set_primary_action git_update "$1"
                 shift
                 ;;
+            --check-updates|--updates)
+                set_primary_action check_updates "$1"
+                shift
+                ;;
+            --pull)
+                PULL_UPDATES=1
+                shift
+                ;;
             --check-deps)
                 set_primary_action check_deps "$1"
                 shift
@@ -831,6 +861,9 @@ parse_args() {
 
     if [[ "$ACTION" == "restart_plasma" && "$NO_RESTART" == "1" ]]; then
         die "--restart-plasma cannot be combined with --no-restart"
+    fi
+    if (( PULL_UPDATES == 1 )) && [[ "$ACTION" != "check_updates" ]]; then
+        die "--pull requires --check-updates"
     fi
 }
 
@@ -976,6 +1009,9 @@ main() {
             ;;
         git_update)
             do_git_update 0
+            ;;
+        check_updates)
+            punchi_check_updates "$PULL_UPDATES" 0
             ;;
         uninstall)
             do_uninstall 1

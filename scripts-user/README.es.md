@@ -44,9 +44,22 @@ También se puede ejecutar sin interacción mediante flags:
 # Descarga el código más reciente del remoto Git configurado
 ./scripts-user/setup.sh --git-update
 
+# Comprueba si hay actualizaciones sin modificar el checkout
+./scripts-user/setup.sh --check-updates
+
+# Comprueba, avanza el checkout si está por detrás y luego recompila e instala
+./scripts-user/setup.sh --check-updates --pull
+
 # Desinstalar el plasmoide del escritorio actual
 ./scripts-user/setup.sh --uninstall
 ```
+
+`--check-updates` consulta el remoto Git configurado e informa de las versiones
+local, remota e instalada, los commits por delante o por detrás y los archivos
+rastreados modificados. No modifica el checkout. `--pull` ejecuta
+`git pull --ff-only` solo si el checkout está por detrás y no hay archivos
+rastreados modificados; después ofrece recompilar e instalar. Ambos requieren un
+checkout de Git con una rama upstream configurada.
 
 Solo se puede elegir una acción principal por ejecución. Los modificadores
 como `-j/--jobs/--parallel N`, `--no-restart` y `--yes` pueden combinarse con una acción aplicable. El
@@ -79,6 +92,7 @@ de compilación C++. Cada acción comprueba únicamente los comandos que utiliza
 - `setup.sh`: comando público de compilación, instalación y reinicio.
 - `setup-universal.sh`: instalador de un paquete existente.
 - `lib/setup-localization.sh`: detección de locale e integración con gettext.
+- `lib/setup-updates.sh`: comprobación de actualizaciones Git y avance opcional.
 - `lib/plasma-shell-control.sh`: reinicio compartido y verificado de Plasma Shell.
 - `lib/`: implementaciones compartidas de empaquetado e instalación; el usuario
   no debe ejecutarlas directamente.
