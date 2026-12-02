@@ -10,7 +10,14 @@
 
 ### Rejilla de PunchiMenu
 
-- La rejilla de PunchiMenu en pantalla completa pasa a ser configurable: columnas de 4 a 8 y filas de 3 a 5 por página, con 7 × 5 como valor inicial, es decir, 35 fichas. El ajuste se guarda por elemento y se aplica sin reiniciar Plasma.
+- La rejilla de PunchiMenu en pantalla completa pasa a ser configurable: columnas de 7 a 12 y filas de 5 a 8 por página, con 7 × 5 como valor inicial, es decir, 35 fichas. El valor guardado es la intención; el efectivo se limita al espacio disponible para que cada celda conserve su etiqueta y un icono legible, con suelo de 40 px. El ajuste se guarda por elemento y se aplica sin reiniciar Plasma.
+
+### Presentación de PunchiMenu
+
+- La pantalla completa deja de mostrar flechas de página: se navega con teclado, rueda y arrastre, y los puntos indican las páginas. El canal lateral que reservaban desaparece y la rejilla usa el ancho completo.
+- El resaltado del puntero deja de dibujar marco: el relleno marca la ficha bajo el puntero y el marco queda para la navegación por teclado, que continúa desde la última posición señalada.
+- La etiqueta de cada aplicación usa una línea con desplazamiento al pasar el puntero, en lugar de dos líneas con tooltip. El tooltip solo aparece cuando el movimiento está reducido.
+- La fila de Favoritos asienta por elemento, de modo que ninguno queda cortado a medias tras un arrastre o una rueda.
 
 ### Apertura de PunchiMenu
 

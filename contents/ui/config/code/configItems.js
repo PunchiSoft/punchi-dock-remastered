@@ -728,7 +728,7 @@ function normalizedPunchiMenuFullScreenGridColumns(value) {
     if (!Number.isFinite(requestedValue)) {
         return 7
     }
-    return Math.max(4, Math.min(8, Math.round(requestedValue)))
+    return Math.max(7, Math.min(12, Math.round(requestedValue)))
 }
 
 function normalizedPunchiMenuFullScreenGridRows(value) {
@@ -736,7 +736,7 @@ function normalizedPunchiMenuFullScreenGridRows(value) {
     if (!Number.isFinite(requestedValue)) {
         return 5
     }
-    return Math.max(3, Math.min(5, Math.round(requestedValue)))
+    return Math.max(5, Math.min(8, Math.round(requestedValue)))
 }
 
 function normalizedPunchiMenuFullScreenBackgroundOpacityPercent(value) {
@@ -973,11 +973,9 @@ function prunePunchiMenu(item) {
     } else {
         item.showDistributionName = false
     }
-    if (item.showPageNavigationArrows !== false) {
-        delete item.showPageNavigationArrows
-    } else {
-        item.showPageNavigationArrows = false
-    }
+    // The page arrows were removed: drop any stored preference so an old
+    // configuration cannot bring them back.
+    delete item.showPageNavigationArrows
     item.fullScreenCloseButtonPosition =
         normalizedPunchiMenuFullScreenCloseButtonPosition(
             item.fullScreenCloseButtonPosition)

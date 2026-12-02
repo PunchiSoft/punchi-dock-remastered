@@ -285,9 +285,6 @@ PlasmoidItem {
     readonly property bool configuredPunchiMenuShowDistributionName:
         !configuredPunchiMenuItem
         || configuredPunchiMenuItem.showDistributionName !== false
-    readonly property bool configuredPunchiMenuShowPageNavigationArrows:
-        !configuredPunchiMenuItem
-        || configuredPunchiMenuItem.showPageNavigationArrows !== false
     readonly property bool configuredPunchiMenuShowApplicationLabels:
         !configuredPunchiMenuItem
         || configuredPunchiMenuItem.showApplicationLabels !== false
@@ -1535,11 +1532,9 @@ PlasmoidItem {
                     root.configuredPunchiMenuFullScreenFolderMaximumColumns
                 folderMaximumRows:
                     root.configuredPunchiMenuFullScreenFolderMaximumRows
-                gridColumns: root.configuredPunchiMenuFullScreenGridColumns
-                gridRows: root.configuredPunchiMenuFullScreenGridRows
+                requestedColumns: root.configuredPunchiMenuFullScreenGridColumns
+                requestedRows: root.configuredPunchiMenuFullScreenGridRows
                 showDistributionName: root.configuredPunchiMenuShowDistributionName
-                showPageNavigationArrows:
-                    root.configuredPunchiMenuShowPageNavigationArrows
                 showApplicationLabels:
                     root.configuredPunchiMenuShowApplicationLabels
                 hoverAnimation: root.configuredPunchiMenuHoverAnimation

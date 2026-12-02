@@ -1019,6 +1019,13 @@ punchi_add_qml_test(
     punchimenu_reorder_notice_test.qml
     "QT_LOGGING_RULES=kf.plasma.quick.warning=false"
 )
+# Guards the proportional page grid from a 1366x768 laptop to 4K and their
+# fractional-scaling equivalents, including the 40 px icon floor.
+punchi_add_qml_test(
+    punchimenu_resolution_matrix_test
+    punchimenu_resolution_matrix_test.qml
+    "QT_LOGGING_RULES=kf.plasma.quick.warning=false"
+)
 punchi_add_qml_test(
     folder_popup_motion_test
     folder_popup_motion_test.qml

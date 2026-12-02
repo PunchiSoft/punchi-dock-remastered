@@ -8,6 +8,8 @@ QtObject {
     property real maximumScale: 1.5
     property real baseSize: 0
     property real minimumSize: 0
+    // Negative means no maximum cap.
+    property real maximumSize: -1
     property real availableWidth: -1
     property real availableHeight: -1
 
@@ -28,7 +30,10 @@ QtObject {
             ? Math.max(0, requestedBase) : 0
         const safeMinimum = Number.isFinite(requestedMinimum)
             ? Math.max(0, requestedMinimum) : 0
-        return Math.max(safeMinimum, safeBase * safeScale)
+        const requestedMaximum = Number(maximumSize)
+        const safeMaximum = Number.isFinite(requestedMaximum)
+            && requestedMaximum > 0 ? requestedMaximum : Number.POSITIVE_INFINITY
+        return Math.min(safeMaximum, Math.max(safeMinimum, safeBase * safeScale))
     }
     readonly property int effectiveSize: {
         const requestedWidth = Number(availableWidth)
