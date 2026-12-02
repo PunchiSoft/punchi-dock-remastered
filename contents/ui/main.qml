@@ -274,6 +274,14 @@ PlasmoidItem {
             ? Math.max(1, Math.min(5, Math.round(requestedCount)))
             : 5
     }
+    readonly property int configuredPunchiMenuFullScreenGridColumns:
+        ConfigItemsJS.normalizedPunchiMenuFullScreenGridColumns(
+            configuredPunchiMenuItem
+                ? configuredPunchiMenuItem.fullScreenGridColumns : 7)
+    readonly property int configuredPunchiMenuFullScreenGridRows:
+        ConfigItemsJS.normalizedPunchiMenuFullScreenGridRows(
+            configuredPunchiMenuItem
+                ? configuredPunchiMenuItem.fullScreenGridRows : 5)
     readonly property bool configuredPunchiMenuShowDistributionName:
         !configuredPunchiMenuItem
         || configuredPunchiMenuItem.showDistributionName !== false
@@ -1527,6 +1535,8 @@ PlasmoidItem {
                     root.configuredPunchiMenuFullScreenFolderMaximumColumns
                 folderMaximumRows:
                     root.configuredPunchiMenuFullScreenFolderMaximumRows
+                gridColumns: root.configuredPunchiMenuFullScreenGridColumns
+                gridRows: root.configuredPunchiMenuFullScreenGridRows
                 showDistributionName: root.configuredPunchiMenuShowDistributionName
                 showPageNavigationArrows:
                     root.configuredPunchiMenuShowPageNavigationArrows

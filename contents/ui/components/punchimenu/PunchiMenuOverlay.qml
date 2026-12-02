@@ -115,10 +115,11 @@ FocusScope {
         applicationState.hiddenApplicationLookup
     readonly property int hiddenApplicationCount:
         applicationState.hiddenCatalogApplicationCount
-    readonly property int gridColumns: Math.max(4, Math.min(8,
-        Math.floor(Math.max(1, pagesView.width) / (Kirigami.Units.gridUnit * 7))))
-    readonly property int gridRows: Math.max(3, Math.min(5,
-        Math.floor(Math.max(1, pagesView.height) / (Kirigami.Units.gridUnit * 6))))
+    // The page grid is a per-item preference: 7 columns and 5 rows by default.
+    // The configured value is authoritative, so the surface no longer shrinks
+    // it to fit the screen.
+    property int gridColumns: 7
+    property int gridRows: 5
     readonly property int pageCapacity: Math.max(1, gridColumns * gridRows)
     // The first open only builds the visible page; the adjacent pages are
     // cached once the surface is already on screen, which keeps paging instant
@@ -2940,6 +2941,8 @@ FocusScope {
                             root.safeFavoriteIconScale * 100)
                         folderMaximumColumns: root.safeFolderMaximumColumns
                         folderMaximumRows: root.safeFolderMaximumRows
+                        gridColumns: root.gridColumns
+                        gridRows: root.gridRows
                         errorMessage: root.settingsErrorMessage
 
                         onSettingChanged: function(fieldName, value) {

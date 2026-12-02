@@ -723,6 +723,22 @@ function normalizedPunchiMenuFullScreenFolderMaximumRows(value) {
     return Math.max(1, Math.min(5, Math.round(requestedValue)))
 }
 
+function normalizedPunchiMenuFullScreenGridColumns(value) {
+    var requestedValue = Number(value)
+    if (!Number.isFinite(requestedValue)) {
+        return 7
+    }
+    return Math.max(4, Math.min(8, Math.round(requestedValue)))
+}
+
+function normalizedPunchiMenuFullScreenGridRows(value) {
+    var requestedValue = Number(value)
+    if (!Number.isFinite(requestedValue)) {
+        return 5
+    }
+    return Math.max(3, Math.min(5, Math.round(requestedValue)))
+}
+
 function normalizedPunchiMenuFullScreenBackgroundOpacityPercent(value) {
     var requestedValue = Number(value)
     if (!Number.isFinite(requestedValue)) {
@@ -910,6 +926,16 @@ function prunePunchiMenu(item) {
     item.fullScreenFolderMaximumRows =
         normalizedPunchiMenuFullScreenFolderMaximumRows(
             item.fullScreenFolderMaximumRows)
+    item.fullScreenGridColumns = normalizedPunchiMenuFullScreenGridColumns(
+        item.fullScreenGridColumns)
+    if (item.fullScreenGridColumns === 7) {
+        delete item.fullScreenGridColumns
+    }
+    item.fullScreenGridRows = normalizedPunchiMenuFullScreenGridRows(
+        item.fullScreenGridRows)
+    if (item.fullScreenGridRows === 5) {
+        delete item.fullScreenGridRows
+    }
     if (item.fullScreenBlurEnabled !== false) {
         delete item.fullScreenBlurEnabled
     } else {
@@ -1440,6 +1466,8 @@ function newItem(type, defaultTrashEmptySound) {
             "normalFolderMaximumRows": 3,
             "fullScreenFolderMaximumColumns": 5,
             "fullScreenFolderMaximumRows": 5,
+            "fullScreenGridColumns": 7,
+            "fullScreenGridRows": 5,
             "fullScreenBackgroundOpacityPercent": 50,
             "normalBackgroundOpacityPercent": 75,
             "normalFloatingLabelVisibleCharacters": 10,
