@@ -2462,6 +2462,7 @@ FocusScope {
                                     visible: !appDelegate.isFolder
                                     hovered: delegatePointer.containsMouse
                                         && root.applicationHoverAllowed
+                                        && root.pointerEmphasis
                                     selected: (appDelegate.highlighted
                                             && !root.pointerEmphasis)
                                         || appDelegate.dropGroupingActive
@@ -3183,6 +3184,7 @@ FocusScope {
                                 anchors.fill: parent
                                 anchors.margins: Kirigami.Units.smallSpacing
                                 hovered: favoriteMouseArea.containsMouse
+                                    && root.pointerEmphasis
                                 selected: (favoriteDelegate.selected
                                     && !root.pointerEmphasis)
                                 focused: favoriteDelegate.keyboardFocused
