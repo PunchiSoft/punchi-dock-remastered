@@ -3183,7 +3183,8 @@ FocusScope {
                                 anchors.fill: parent
                                 anchors.margins: Kirigami.Units.smallSpacing
                                 hovered: favoriteMouseArea.containsMouse
-                                selected: favoriteDelegate.selected
+                                selected: (favoriteDelegate.selected
+                                    && !root.pointerEmphasis)
                                 focused: favoriteDelegate.keyboardFocused
                                 pressed: favoriteMouseArea.pressed
                                 motionEnabled: root.motionEnabled
@@ -3208,15 +3209,26 @@ FocusScope {
                                     source: favoriteDelegate.appIcon
                                 }
 
-                                PlasmaComponents.Label {
-                                    id: favoriteLabel
+                                Item {
                                     Layout.fillWidth: true
+                                    Layout.preferredHeight:
+                                        root.applicationLabelLineHeight
                                     visible: root.showApplicationLabels
-                                    text: favoriteDelegate.appName
-                                    horizontalAlignment: Text.AlignHCenter
-                                    maximumLineCount: 1
-                                    elide: Text.ElideRight
-                                    font: Kirigami.Theme.smallFont
+
+                                    PunchiMenuMarqueeLabel {
+                                        id: favoriteLabel
+                                        anchors.fill: parent
+                                        text: favoriteDelegate.appName
+                                        color: Kirigami.Theme.textColor
+                                        font: Kirigami.Theme.smallFont
+                                        horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
+                                        shorteningEnabled: true
+                                        useAvailableWidth: true
+                                        hovered: favoriteMouseArea.containsMouse
+                                        focused: favoriteDelegate.keyboardFocused
+                                            && !root.pointerEmphasis
+                                    }
                                 }
                             }
 

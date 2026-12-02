@@ -1086,10 +1086,10 @@ def main() -> int:
                 file=sys.stderr,
             )
             passed = False
-    if overlay_source.count("&& !root.pointerEmphasis)") != 2:
+    if overlay_source.count("&& !root.pointerEmphasis)") != 3:
         print(
-            "PunchiMenu Fullscreen: the pointer must paint both folder and "
-            "application highlights without their selection frame",
+            "PunchiMenu Fullscreen: the pointer must paint folder, application "
+            "and favorite highlights without their selection frame",
             file=sys.stderr,
         )
         passed = False
