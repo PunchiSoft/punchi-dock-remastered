@@ -19,6 +19,8 @@ FocusScope {
     property int labelVisibleCharacters: 10
     property bool labelTextShadowEnabled: false
     property int labelTextShadowPercent: 0
+    property alias highlightHovered: itemHighlight.hovered
+    property alias animateHighlightFill: itemHighlight.animateFill
     readonly property alias hovered: pointer.containsMouse
 
     readonly property int previewSize: iconMetrics.effectiveSize
@@ -123,7 +125,7 @@ FocusScope {
         PunchiMenuMarqueeLabel {
             Layout.fillWidth: true
             text: root.effectiveLabel
-            hovered: root.hovered
+            hovered: root.highlightHovered
             focused: root.activeFocus
             motionEnabled: root.motionEnabled
             shorteningEnabled: root.labelShorteningEnabled

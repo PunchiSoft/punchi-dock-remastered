@@ -16,6 +16,7 @@
 
 - La pantalla completa deja de mostrar flechas de página: se navega con teclado, rueda y arrastre, y los puntos indican las páginas. El canal lateral que reservaban desaparece y la rejilla usa el ancho completo.
 - El resaltado del puntero deja de dibujar marco: el relleno marca la ficha bajo el puntero y el marco queda para la navegación por teclado, que continúa desde la última posición señalada.
+- La rejilla permanece estable al actualizarse el catálogo en segundo plano. Las aplicaciones nuevas aparecen al reabrir el menú. Al navegar con el teclado, solo la ficha seleccionada muestra el marco, incluso si el puntero permanece sobre otra.
 - La etiqueta de cada aplicación usa una línea con desplazamiento al pasar el puntero, en lugar de dos líneas con tooltip. El tooltip solo aparece cuando el movimiento está reducido.
 - La fila de Favoritos asienta por elemento, de modo que ninguno queda cortado a medias tras un arrastre o una rueda.
 
