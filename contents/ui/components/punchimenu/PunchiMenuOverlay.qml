@@ -47,6 +47,10 @@ FocusScope {
     // emphasis back so the frame marks the current item again, and the position
     // the pointer left is where the keyboard continues.
     property bool pointerEmphasis: true
+    property point lastPointerPosition: Qt.point(-1, -1)
+    property var openApplicationCatalog: null
+    readonly property var displayedApplicationCatalog:
+        openApplicationCatalog ?? applicationCatalog
     property int dragEdgeDirection: 0
     property bool dragEdgeArmed: true
     property string applicationErrorMessage: ""
@@ -226,7 +230,7 @@ FocusScope {
             }
             return result
         }
-        const source = applicationCatalog
+        const source = displayedApplicationCatalog
         const sourceCount = source.length
         for (let index = 0; index < sourceCount; index++) {
             const app = source[index]
@@ -417,7 +421,7 @@ FocusScope {
     Punchi.PunchiMenuLayoutModel {
         id: applicationLayoutModel
 
-        applications: root.applicationCatalog
+        applications: root.displayedApplicationCatalog
         layoutDocument: root.applicationLayoutController
             ? root.applicationLayoutController.layoutDocument
             : ({})
@@ -1136,7 +1140,6 @@ FocusScope {
     }
 
     function handlePageWheel(wheel) {
-        root.pointerEmphasis = true
         if (internalDragLayer.active) {
             wheel.accepted = true
             return
@@ -1156,6 +1159,7 @@ FocusScope {
         }
 
         wheel.accepted = true
+        root.pointerEmphasis = true
         wheelGestureResetTimer.restart()
         if (wheelGestureCommitted) {
             return
@@ -1186,6 +1190,17 @@ FocusScope {
         if (targetPage !== pagesView.currentIndex) {
             root.goToPage(targetPage)
         }
+    }
+
+    function trackPointerMotion(source, x, y) {
+        // Delegates can move or appear under a stationary pointer.
+        const position = source.mapToItem(root, x, y)
+        if (Math.abs(position.x - lastPointerPosition.x) < 0.5
+                && Math.abs(position.y - lastPointerPosition.y) < 0.5) {
+            return false
+        }
+        lastPointerPosition = position
+        return true
     }
 
     function launchApplicationAt(index) {
@@ -1365,8 +1380,18 @@ FocusScope {
     }
 
     Component.onCompleted: Qt.callLater(function() {
+        if (root.menuOpen) {
+            root.captureOpenApplicationCatalog()
+        }
         root.pagesReady = true
     })
+
+    function captureOpenApplicationCatalog() {
+        // Background refreshes apply at the next opening. Layout edits
+        // and filters still update the current catalog's projection.
+        openApplicationCatalog = applicationCatalogLoaded
+            ? applicationCatalog : null
+    }
 
     function openOverlay() {
         closeTimer.stop()
@@ -1444,22 +1469,28 @@ FocusScope {
         resetPagination()
     }
     onMenuOpenChanged: {
-        if (!menuOpen) {
+        if (menuOpen) {
+            root.pointerEmphasis = true
+            lastPointerPosition = Qt.point(-1, -1)
+            if (pagesReady) {
+                captureOpenApplicationCatalog()
+            }
+        } else {
             cancelInternalLayoutDrag()
+        }
+    }
+    onVisibleChanged: {
+        if (!visible && !menuOpen) {
+            openApplicationCatalog = null
         }
     }
     onApplicationCatalogLoadedChanged: {
         if (applicationCatalogLoaded) {
             applicationsLoading = false
-            if (menuOpen) {
+            if (pagesReady && menuOpen && openApplicationCatalog === null) {
+                captureOpenApplicationCatalog()
                 resetPagination()
             }
-        }
-    }
-    onApplicationCatalogChanged: {
-        if (menuOpen && applicationCatalogLoaded) {
-            applicationsLoading = false
-            resetPagination()
         }
     }
     onOperationMessageChanged: updateOperationMessageTimer()
@@ -2367,9 +2398,12 @@ FocusScope {
                                         === "folder"
                                 readonly property bool isSelected: root.currentApplicationIndex
                                     === globalIndex
-                                readonly property bool highlighted: isSelected
-                                    || (delegatePointer.containsMouse
+                                readonly property bool pointerHovered: isSelected
+                                    && (delegatePointer.containsMouse
                                         && root.applicationHoverAllowed)
+                                    && root.pointerEmphasis
+                                readonly property bool keyboardSelected: isSelected
+                                    && !favoritesView.activeFocus
                                 readonly property bool isHiddenApplication:
                                     !isFolder && !!modelData.appHidden
                                 readonly property bool isDragSource:
@@ -2440,9 +2474,11 @@ FocusScope {
                                             .folderPreviewIcons || []
                                         memberCount: Number(appDelegate.modelData
                                             .folderMemberCount || 0)
-                                        selected: (appDelegate.highlighted
+                                        selected: (appDelegate.keyboardSelected
                                                 && !root.pointerEmphasis)
                                             || appDelegate.dropGroupingActive
+                                        highlightHovered: appDelegate.pointerHovered
+                                        animateHighlightFill: false
                                         motionEnabled: root.motionEnabled
                                         requestedIconSize: appDelegate.safeIconSize
                                         hoverAnimation: root.hoverAnimation
@@ -2463,12 +2499,11 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: Kirigami.Units.smallSpacing
                                     visible: !appDelegate.isFolder
-                                    hovered: delegatePointer.containsMouse
-                                        && root.applicationHoverAllowed
-                                        && root.pointerEmphasis
-                                    selected: (appDelegate.highlighted
+                                    hovered: appDelegate.pointerHovered
+                                    selected: (appDelegate.keyboardSelected
                                             && !root.pointerEmphasis)
                                         || appDelegate.dropGroupingActive
+                                    animateFill: false
                                     pressed: delegatePointer.pressed
                                         && !internalDragLayer.active
                                     motionEnabled: root.motionEnabled
@@ -2503,9 +2538,8 @@ FocusScope {
                                                 verticalAlignment: Text.AlignVCenter
                                                 shorteningEnabled: true
                                                 useAvailableWidth: true
-                                                hovered: delegatePointer.containsMouse
-                                                    && root.applicationHoverAllowed
-                                                focused: appDelegate.isSelected
+                                                hovered: appDelegate.pointerHovered
+                                                focused: appDelegate.keyboardSelected
                                                     && !root.pointerEmphasis
                                             }
                                         }
@@ -2667,13 +2701,6 @@ FocusScope {
                                     cursorShape: appDelegate.isDragSource
                                         ? Qt.ClosedHandCursor : Qt.PointingHandCursor
 
-                                    onEntered: {
-                                        root.pointerEmphasis = true
-                                        if (root.applicationHoverAllowed) {
-                                            root.setCurrentApplication(
-                                                appDelegate.globalIndex)
-                                        }
-                                    }
                                     onPressAndHold: function(mouse) {
                                         if (mouse.button === Qt.LeftButton) {
                                             root.setCurrentApplication(
@@ -2685,10 +2712,21 @@ FocusScope {
                                         }
                                     }
                                     onPositionChanged: function(mouse) {
+                                        const moved = root.trackPointerMotion(
+                                            delegatePointer, mouse.x, mouse.y)
                                         if (appDelegate.isDragSource) {
                                             root.updateInternalLayoutDrag(
                                                 delegatePointer,
                                                 mouse.x, mouse.y)
+                                            return
+                                        }
+                                        if (!moved || !delegatePointer.containsMouse
+                                                || pageDelegate.index !== pagesView.currentIndex) {
+                                            return
+                                        }
+                                        if (root.applicationHoverAllowed) {
+                                            root.pointerEmphasis = true
+                                            root.setCurrentApplication(appDelegate.globalIndex)
                                         }
                                     }
                                     onReleased: function(mouse) {
@@ -3096,6 +3134,10 @@ FocusScope {
                     }
 
                     Keys.onPressed: function(event) {
+                        if (event.key === Qt.Key_Left || event.key === Qt.Key_Right
+                                || event.key === Qt.Key_Up) {
+                            root.pointerEmphasis = false
+                        }
                         if (event.key === Qt.Key_Escape) {
                             root.forceClose()
                             event.accepted = true
@@ -3157,8 +3199,9 @@ FocusScope {
                         readonly property bool keyboardFocused:
                             favoritesView.activeFocus
                             && favoritesView.currentIndex === index
-                        readonly property bool selected: keyboardFocused
-                            || favoriteMouseArea.containsMouse
+                        readonly property bool pointerHovered: favoriteMouseArea.containsMouse
+                            && favoritesView.currentIndex === index
+                            && root.pointerEmphasis
 
                         PunchiMenuIconMetrics {
                             id: favoriteIconMetrics
@@ -3186,11 +3229,11 @@ FocusScope {
                             PunchiMenuItemHighlight {
                                 anchors.fill: parent
                                 anchors.margins: Kirigami.Units.smallSpacing
-                                hovered: favoriteMouseArea.containsMouse
-                                    && root.pointerEmphasis
-                                selected: (favoriteDelegate.selected
+                                hovered: favoriteDelegate.pointerHovered
+                                selected: (favoriteDelegate.keyboardFocused
                                     && !root.pointerEmphasis)
                                 focused: favoriteDelegate.keyboardFocused
+                                animateFill: false
                                 pressed: favoriteMouseArea.pressed
                                 motionEnabled: root.motionEnabled
                                 animationMode: root.hoverAnimation
@@ -3230,7 +3273,7 @@ FocusScope {
                                         verticalAlignment: Text.AlignVCenter
                                         shorteningEnabled: true
                                         useAvailableWidth: true
-                                        hovered: favoriteMouseArea.containsMouse
+                                        hovered: favoriteDelegate.pointerHovered
                                         focused: favoriteDelegate.keyboardFocused
                                             && !root.pointerEmphasis
                                     }
@@ -3260,9 +3303,15 @@ FocusScope {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: Qt.PointingHandCursor
-                                    onEntered: favoritesView.currentIndex
-                                        = favoriteDelegate.index
+                                    onPositionChanged: function(mouse) {
+                                        if (root.trackPointerMotion(favoriteMouseArea,
+                                                mouse.x, mouse.y)) {
+                                            root.pointerEmphasis = true
+                                            favoritesView.currentIndex = favoriteDelegate.index
+                                        }
+                                    }
                                     onClicked: function(mouse) {
+                                        root.pointerEmphasis = true
                                         favoritesView.currentIndex
                                             = favoriteDelegate.index
                                         if (mouse.button === Qt.RightButton) {

@@ -11,6 +11,7 @@ Rectangle {
     property bool pressed: false
     property bool circular: false
     property bool motionEnabled: true
+    property bool animateFill: true
     property string animationMode: "pulse"
     property bool transformSelf: true
     property real motionScale: 1.0
@@ -63,7 +64,7 @@ Rectangle {
     onMotionEnabledChanged: updateHoverAnimation()
 
     Behavior on color {
-        enabled: root.motionEnabled
+        enabled: root.motionEnabled && root.animateFill
         ColorAnimation {
             duration: Math.max(80,
                 Math.min(140, Kirigami.Units.shortDuration))
