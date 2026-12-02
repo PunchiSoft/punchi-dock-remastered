@@ -2276,10 +2276,13 @@ FocusScope {
                 anchors.leftMargin: root.applicationGridHorizontalInset
                 anchors.rightMargin: root.applicationGridHorizontalInset
                 orientation: ListView.Horizontal
+                // The count stays stable while the menu is open: delegate
+                // construction is already bounded by the page cache buffer, and
+                // growing the model after the first page change rebuilt the
+                // visible pages and flashed the grid.
                 model: root.pagesReady
                     && pagesView.width > 0 && pagesView.height > 0
-                    ? (root.pagesFullyBuilt
-                        ? root.pageCount : Math.min(root.pageCount, 1))
+                    ? root.pageCount
                     : 0
                 clip: true
                 interactive: root.pageCount > 1 && !internalDragLayer.active
