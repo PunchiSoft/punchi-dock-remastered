@@ -14,7 +14,6 @@ PunchiMenuSettingsBase {
     id: root
 
     required property bool showDistributionName
-    required property bool showPageNavigationArrows
     required property string closeButtonPosition
     required property string applicationOrderMode
     required property int gridColumns
@@ -269,15 +268,6 @@ PunchiMenuSettingsBase {
                             "showDistributionName", checked)
                     }
 
-                    Controls.Switch {
-                        Kirigami.FormData.label: i18n("Page navigation:")
-                        text: i18n("Show page navigation arrows")
-                        checked: root.showPageNavigationArrows
-                        Accessible.name: text
-                        onToggled: root.settingChanged(
-                            "showPageNavigationArrows", checked)
-                    }
-
                     PunchiMenuFullScreenComboBox {
                         Kirigami.FormData.label: i18n("Close button:")
                         Layout.preferredWidth: Kirigami.Units.gridUnit * 12
@@ -374,8 +364,8 @@ PunchiMenuSettingsBase {
                     Controls.SpinBox {
                         Kirigami.FormData.label: i18n(
                             "Application columns per page:")
-                        from: 4
-                        to: 8
+                        from: 7
+                        to: 12
                         value: root.gridColumns
                         Accessible.name: i18n(
                             "Application columns per page in the full screen menu")
@@ -386,8 +376,8 @@ PunchiMenuSettingsBase {
                     Controls.SpinBox {
                         Kirigami.FormData.label: i18n(
                             "Application rows per page:")
-                        from: 3
-                        to: 5
+                        from: 5
+                        to: 8
                         value: root.gridRows
                         Accessible.name: i18n(
                             "Application rows per page in the full screen menu")

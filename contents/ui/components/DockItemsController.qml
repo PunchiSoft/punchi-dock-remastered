@@ -594,7 +594,6 @@ Item {
             "fullScreenBlurEnabled": true,
             "fullScreenBackgroundOpacityPercent": true,
             "showDistributionName": true,
-            "showPageNavigationArrows": true,
             "showApplicationLabels": true,
             "hoverAnimation": true,
             "sortApplicationsAlphabetically": true,

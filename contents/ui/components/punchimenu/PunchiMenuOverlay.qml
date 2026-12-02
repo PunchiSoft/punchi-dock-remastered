@@ -32,7 +32,6 @@ FocusScope {
     property bool backgroundBlurEnabled: true
     property real backgroundOpacity: 0.50
     property bool showDistributionName: true
-    property bool showPageNavigationArrows: true
     property bool showApplicationLabels: true
     property string hoverAnimation: "pulse"
     property string applicationOrderMode: "manual"
@@ -43,6 +42,11 @@ FocusScope {
     property bool applicationsLoading: false
     property bool applicationLaunchPending: false
     property bool suppressDragReleaseClick: false
+    // The pointer owns the highlight while it is the active input: hover paints
+    // the selection card without its frame. A keyboard navigation hands the
+    // emphasis back so the frame marks the current item again, and the position
+    // the pointer left is where the keyboard continues.
+    property bool pointerEmphasis: true
     property int dragEdgeDirection: 0
     property bool dragEdgeArmed: true
     property string applicationErrorMessage: ""
@@ -115,12 +119,69 @@ FocusScope {
         applicationState.hiddenApplicationLookup
     readonly property int hiddenApplicationCount:
         applicationState.hiddenCatalogApplicationCount
-    // The page grid is a per-item preference: 7 columns and 5 rows by default.
-    // The configured value is authoritative, so the surface no longer shrinks
-    // it to fit the screen.
-    property int gridColumns: 7
-    property int gridRows: 5
+    // The page grid is a per-item preference. The requested value is the
+    // owner's intent; the effective value is bounded by the viewport so every
+    // cell keeps its label and a usable icon.
+    property int requestedColumns: 7
+    property int requestedRows: 5
+    readonly property int gridMinimumColumns: 7
+    readonly property int gridMinimumRows: 5
+    readonly property int gridMaximumColumns: 12
+    readonly property int gridMaximumRows: 8
+    readonly property int gridMinimumIconSize: 40
+    readonly property int gridMaximumIconSize: 160
+    readonly property int gridMinimumCellWidth: 96
+    FontMetrics {
+        id: applicationLabelMetrics
+        font: Kirigami.Theme.smallFont
+    }
+    readonly property real applicationLabelLineHeight:
+        Math.ceil(applicationLabelMetrics.height)
+    readonly property real gridMinimumCellHeight: gridMinimumIconSize
+        + applicationLabelLineHeight + Kirigami.Units.smallSpacing * 2
+    readonly property int gridColumns: {
+        const available = Math.max(0, pagesView.width)
+        if (available <= 1) {
+            return gridMinimumColumns
+        }
+        const maximum = Math.min(gridMaximumColumns,
+            Math.max(gridMinimumColumns,
+                Math.floor(available / gridMinimumCellWidth)))
+        return Math.max(gridMinimumColumns, Math.min(requestedColumns, maximum))
+    }
+    readonly property int gridRows: {
+        const available = Math.max(0, pagesView.height)
+        if (available <= 1) {
+            return gridMinimumRows
+        }
+        const maximum = Math.min(gridMaximumRows,
+            Math.max(gridMinimumRows,
+                Math.floor(available / gridMinimumCellHeight)))
+        return Math.max(gridMinimumRows, Math.min(requestedRows, maximum))
+    }
     readonly property int pageCapacity: Math.max(1, gridColumns * gridRows)
+    readonly property real gridCellWidth: Math.max(1,
+        pagesView.width / Math.max(1, gridColumns))
+    readonly property real gridCellHeight: Math.max(1,
+        pagesView.height / Math.max(1, gridRows))
+    readonly property real proportionalIconBase: Math.max(gridMinimumIconSize,
+        86 * Math.min(gridCellWidth / 182.5, gridCellHeight / 142))
+    // Mirrors the delegate bounds so the surface can report the icon it will
+    // actually draw; the resolution matrix and future previews read it.
+    readonly property real effectiveIconSize: {
+        const availableWidth = Math.max(0,
+            gridCellWidth - Kirigami.Units.smallSpacing * 2)
+        const availableHeight = Math.max(0, gridCellHeight
+            - applicationLabelLineHeight - Kirigami.Units.smallSpacing * 2)
+        const available = Math.min(availableWidth, availableHeight)
+        if (available <= 0) {
+            return gridMinimumIconSize
+        }
+        const desired = Math.max(gridMinimumIconSize,
+            proportionalIconBase * safeApplicationIconScale)
+        return Math.round(Math.min(gridMaximumIconSize,
+            Math.min(desired, available)))
+    }
     // The first open only builds the visible page; the adjacent pages are
     // cached once the surface is already on screen, which keeps paging instant
     // without paying the whole grid construction inside the opening gesture.
@@ -229,8 +290,10 @@ FocusScope {
             ? i18nc("@info:status %1 is the result and %2 is seconds remaining",
                 "%1 · %2 s", operationBaseMessage, operationSecondsRemaining)
             : operationBaseMessage
-    readonly property int applicationGridHorizontalInset: Math.round(Math.max(0,
-        width * 0.15 - Kirigami.Units.gridUnit * 3))
+    // The page arrows were removed; the grid keeps a small breathing margin
+    // instead of the former arrow channel.
+    readonly property int applicationGridHorizontalInset:
+        Kirigami.Units.gridUnit * 1.5
     readonly property int animOpenDuration: Math.round(Kirigami.Units.longDuration * 1.1)
     readonly property int animCloseDuration: Math.round(Kirigami.Units.shortDuration * 1.4)
     readonly property int modeFadeOutDuration: Math.max(
@@ -1038,10 +1101,6 @@ FocusScope {
         pagesView.positionViewAtIndex(safePage, ListView.Beginning)
     }
 
-    onShowPageNavigationArrowsChanged: Qt.callLater(function() {
-        root.alignCurrentPage()
-    })
-
     function applyPageStep(step) {
         goToPage(pagesView.currentIndex + (step < 0 ? -1 : 1))
     }
@@ -1077,6 +1136,7 @@ FocusScope {
     }
 
     function handlePageWheel(wheel) {
+        root.pointerEmphasis = true
         if (internalDragLayer.active) {
             wheel.accepted = true
             return
@@ -1437,6 +1497,7 @@ FocusScope {
     }
 
     function handleNavigationKey(event) {
+        root.pointerEmphasis = false
         if (internalDragLayer.active) {
             if (event.key === Qt.Key_Escape || event.key === Qt.Key_Back) {
                 root.cancelInternalLayoutDrag()
@@ -2284,8 +2345,8 @@ FocusScope {
                         height: parent.height
                         columns: root.gridColumns
                         rows: root.gridRows
-                        columnSpacing: Kirigami.Units.mediumSpacing
-                        rowSpacing: Kirigami.Units.smallSpacing
+                        columnSpacing: 0
+                        rowSpacing: 0
                         z: 1
 
                         Repeater {
@@ -2324,26 +2385,24 @@ FocusScope {
                                 readonly property int safeIconSize:
                                     applicationIconMetrics.effectiveSize
 
-                                width: (applicationsGrid.width
-                                    - applicationsGrid.columnSpacing
-                                        * (root.gridColumns - 1)) / root.gridColumns
-                                height: (applicationsGrid.height
-                                    - applicationsGrid.rowSpacing
-                                        * (root.gridRows - 1)) / root.gridRows
+                                width: applicationsGrid.width / root.gridColumns
+                                height: applicationsGrid.height / root.gridRows
 
                                 PunchiMenuIconMetrics {
                                     id: applicationIconMetrics
                                     requestedScale: root.safeApplicationIconScale
                                     minimumScale: 0.75
                                     maximumScale: 1.5
-                                    baseSize: root.responsiveApplicationIconBase
-                                    minimumSize: Kirigami.Units.iconSizes.medium
+                                    baseSize: root.proportionalIconBase
+                                    minimumSize: root.gridMinimumIconSize
+                                    maximumSize: root.gridMaximumIconSize
                                     availableWidth: Math.max(0,
                                         appDelegate.width
-                                            - Kirigami.Units.gridUnit)
+                                            - Kirigami.Units.smallSpacing * 2)
                                     availableHeight: Math.max(0,
                                         appDelegate.height
-                                            - Kirigami.Units.gridUnit * 3)
+                                            - root.applicationLabelLineHeight
+                                            - Kirigami.Units.smallSpacing * 2)
                                 }
                                 opacity: isDragSource ? 0.34
                                     : isHiddenApplication ? 0.58 : 1.0
@@ -2378,7 +2437,8 @@ FocusScope {
                                             .folderPreviewIcons || []
                                         memberCount: Number(appDelegate.modelData
                                             .folderMemberCount || 0)
-                                        selected: appDelegate.highlighted
+                                        selected: (appDelegate.highlighted
+                                                && !root.pointerEmphasis)
                                             || appDelegate.dropGroupingActive
                                         motionEnabled: root.motionEnabled
                                         requestedIconSize: appDelegate.safeIconSize
@@ -2402,7 +2462,8 @@ FocusScope {
                                     visible: !appDelegate.isFolder
                                     hovered: delegatePointer.containsMouse
                                         && root.applicationHoverAllowed
-                                    selected: appDelegate.highlighted
+                                    selected: (appDelegate.highlighted
+                                            && !root.pointerEmphasis)
                                         || appDelegate.dropGroupingActive
                                     pressed: delegatePointer.pressed
                                         && !internalDragLayer.active
@@ -2422,26 +2483,28 @@ FocusScope {
                                                 || "application-x-executable")
                                         }
 
-                                        PlasmaComponents.Label {
-                                            id: applicationLabel
+                                        Item {
                                             Layout.fillWidth: true
+                                            Layout.preferredHeight:
+                                                root.applicationLabelLineHeight
                                             visible: root.showApplicationLabels
-                                            text: String(appDelegate.modelData.appName || "")
-                                            textFormat: Text.PlainText
-                                            horizontalAlignment: Text.AlignHCenter
-                                            wrapMode: Text.Wrap
-                                            maximumLineCount: 2
-                                            elide: Text.ElideRight
-                                            font: Kirigami.Theme.smallFont
-                                        }
-                                    }
 
-                                    PlasmaCore.ToolTipArea {
-                                        anchors.fill: parent
-                                        active: !root.showApplicationLabels
-                                            || applicationLabel.truncated
-                                        mainText: String(appDelegate.modelData
-                                            .appName || "")
+                                            PunchiMenuMarqueeLabel {
+                                                id: applicationLabel
+                                                anchors.fill: parent
+                                                text: String(appDelegate.modelData.appName || "")
+                                                color: Kirigami.Theme.textColor
+                                                font: Kirigami.Theme.smallFont
+                                                horizontalAlignment: Text.AlignHCenter
+                                                verticalAlignment: Text.AlignVCenter
+                                                shorteningEnabled: true
+                                                useAvailableWidth: true
+                                                hovered: delegatePointer.containsMouse
+                                                    && root.applicationHoverAllowed
+                                                focused: appDelegate.isSelected
+                                                    && !root.pointerEmphasis
+                                            }
+                                        }
                                     }
 
                                     Kirigami.Icon {
@@ -2601,6 +2664,7 @@ FocusScope {
                                         ? Qt.ClosedHandCursor : Qt.PointingHandCursor
 
                                     onEntered: {
+                                        root.pointerEmphasis = true
                                         if (root.applicationHoverAllowed) {
                                             root.setCurrentApplication(
                                                 appDelegate.globalIndex)
@@ -2638,6 +2702,7 @@ FocusScope {
                                         if (root.suppressDragReleaseClick) {
                                             return
                                         }
+                                        root.pointerEmphasis = true
                                         root.setCurrentApplication(
                                             appDelegate.globalIndex)
                                         if (mouse.button === Qt.RightButton) {
@@ -2774,106 +2839,6 @@ FocusScope {
                 }
             }
 
-            PlasmaComponents.ToolButton {
-                id: previousPageButton
-                anchors.left: parent.left
-                anchors.leftMargin: Math.max(Kirigami.Units.smallSpacing,
-                    Math.round(root.applicationGridHorizontalInset / 2 - width / 2))
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(implicitWidth, Kirigami.Units.gridUnit * 2.5)
-                height: width
-                z: 30
-                visible: root.applicationViewActive && root.pageCount > 1
-                enabled: root.showPageNavigationArrows
-                    && pagesView.currentIndex > 0 && !root.applicationLaunchPending
-                    && !internalDragLayer.active
-                opacity: !root.showPageNavigationArrows
-                    ? 0.0 : enabled
-                        ? (hovered || activeFocus ? 1.0 : 0.62) : 0.20
-                focusPolicy: root.showPageNavigationArrows
-                    ? Qt.StrongFocus : Qt.NoFocus
-                icon.name: "go-previous-symbolic"
-                display: PlasmaComponents.AbstractButton.IconOnly
-                text: i18nc("@action:button", "Previous page")
-                Accessible.name: text
-                Accessible.ignored: !root.showPageNavigationArrows
-                KeyNavigation.right: nextPageButton
-
-                PlasmaCore.ToolTipArea {
-                    id: previousPageToolTip
-                    anchors.fill: parent
-                    active: previousPageButton.enabled && previousPageButton.visible
-                    mainText: previousPageButton.text
-                }
-
-                onActiveFocusChanged: {
-                    if (activeFocus) {
-                        previousPageToolTip.showToolTip()
-                    } else if (!previousPageToolTip.containsMouse) {
-                        previousPageToolTip.hideImmediately()
-                    }
-                }
-                onClicked: root.requestPageStep(-1)
-
-                Behavior on opacity {
-                    enabled: root.motionEnabled
-                    NumberAnimation {
-                        duration: Kirigami.Units.shortDuration
-                        easing.type: Easing.OutCubic
-                    }
-                }
-            }
-
-            PlasmaComponents.ToolButton {
-                id: nextPageButton
-                anchors.right: parent.right
-                anchors.rightMargin: Math.max(Kirigami.Units.smallSpacing,
-                    Math.round(root.applicationGridHorizontalInset / 2 - width / 2))
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(implicitWidth, Kirigami.Units.gridUnit * 2.5)
-                height: width
-                z: 30
-                visible: root.applicationViewActive && root.pageCount > 1
-                enabled: root.showPageNavigationArrows
-                    && pagesView.currentIndex < root.pageCount - 1
-                    && !root.applicationLaunchPending
-                    && !internalDragLayer.active
-                opacity: !root.showPageNavigationArrows
-                    ? 0.0 : enabled
-                        ? (hovered || activeFocus ? 1.0 : 0.62) : 0.20
-                focusPolicy: root.showPageNavigationArrows
-                    ? Qt.StrongFocus : Qt.NoFocus
-                icon.name: "go-next-symbolic"
-                display: PlasmaComponents.AbstractButton.IconOnly
-                text: i18nc("@action:button", "Next page")
-                Accessible.name: text
-                Accessible.ignored: !root.showPageNavigationArrows
-                KeyNavigation.left: previousPageButton
-
-                PlasmaCore.ToolTipArea {
-                    id: nextPageToolTip
-                    anchors.fill: parent
-                    active: nextPageButton.enabled && nextPageButton.visible
-                    mainText: nextPageButton.text
-                }
-
-                onActiveFocusChanged: {
-                    if (activeFocus) {
-                        nextPageToolTip.showToolTip()
-                    } else if (!nextPageToolTip.containsMouse) {
-                        nextPageToolTip.hideImmediately()
-                    }
-                }
-                onClicked: root.requestPageStep(1)
-
-                Behavior on opacity {
-                    enabled: root.motionEnabled
-                    NumberAnimation {
-                        duration: Kirigami.Units.shortDuration
-                        easing.type: Easing.OutCubic
-                    }
-                }
-            }
 
             ColumnLayout {
                 anchors.centerIn: parent
@@ -2928,8 +2893,6 @@ FocusScope {
                         backgroundOpacityPercent: Math.round(
                             root.safeBackgroundOpacity * 100)
                         showDistributionName: root.showDistributionName
-                        showPageNavigationArrows:
-                            root.showPageNavigationArrows
                         showApplicationLabels: root.showApplicationLabels
                         hoverAnimation: root.hoverAnimation
                         applicationOrderMode:
@@ -2941,8 +2904,8 @@ FocusScope {
                             root.safeFavoriteIconScale * 100)
                         folderMaximumColumns: root.safeFolderMaximumColumns
                         folderMaximumRows: root.safeFolderMaximumRows
-                        gridColumns: root.gridColumns
-                        gridRows: root.gridRows
+                        gridColumns: root.requestedColumns
+                        gridRows: root.requestedRows
                         errorMessage: root.settingsErrorMessage
 
                         onSettingChanged: function(fieldName, value) {
@@ -3088,6 +3051,9 @@ FocusScope {
                     clip: true
                     model: root.favorites
                     boundsBehavior: Flickable.StopAtBounds
+                    // Rest on an item boundary so a favorite is never left
+                    // half visible after a drag or a wheel gesture.
+                    snapMode: ListView.SnapToItem
                     keyNavigationWraps: false
                     activeFocusOnTab: root.favoritesSectionVisible
                     KeyNavigation.tab: closeButton

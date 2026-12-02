@@ -16,6 +16,9 @@ Item {
     property bool focused: false
     property bool motionEnabled: Kirigami.Units.longDuration > 1
     property bool shorteningEnabled: true
+    // When set, the resting width is the available width instead of a fixed
+    // character budget, so the label only moves when the name does not fit.
+    property bool useAvailableWidth: false
     property int visibleCharacterLimit: 10
     property color color: Kirigami.Theme.textColor
     property font font: Kirigami.Theme.defaultFont
@@ -31,8 +34,10 @@ Item {
     readonly property bool revealFullText: shorteningEnabled && overflowing
         && (hovered || focused)
     readonly property real naturalTextWidth: Math.ceil(textMetrics.advanceWidth)
-    readonly property real maximumRestingWidth: shorteningEnabled
-        ? Math.ceil(restingWidthMetrics.advanceWidth) : width
+    readonly property real maximumRestingWidth: root.useAvailableWidth
+        ? width
+        : (root.shorteningEnabled
+            ? Math.ceil(restingWidthMetrics.advanceWidth) : width)
     readonly property real viewportWidth: Math.max(0,
         Math.min(width, maximumRestingWidth))
     readonly property bool overflowing: shorteningEnabled

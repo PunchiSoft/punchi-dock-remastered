@@ -519,133 +519,34 @@ def main() -> int:
             file=sys.stderr,
         )
         passed = False
-    page_navigation_arrows_contract = (
-        (
-            config_items_source,
-            "item.showPageNavigationArrows !== false",
-            "default-on persistence",
-        ),
-        (
-            settings_view_source,
-            '"showPageNavigationArrows", checked',
-            "internal settings routing",
-        ),
-        (
-            settings_view_source,
-            'i18n("Show page navigation arrows")',
-            "translated internal option",
-        ),
-        (
-            main_source,
-            "readonly property bool configuredPunchiMenuShowPageNavigationArrows:",
-            "reactive runtime setting",
-        ),
-        (
-            overlay_source,
-            "property bool showPageNavigationArrows: true",
-            "fullscreen display option",
-        ),
-    )
-    for source, marker, description in page_navigation_arrows_contract:
-        if marker not in source:
-            print(
-                "PunchiMenu Fullscreen page arrows: missing "
-                f"{description}: {marker}",
-                file=sys.stderr,
-            )
-            passed = False
-    if len(re.findall(
-        r"showPageNavigationArrows:\s*"
-        r"root\.configuredPunchiMenuShowPageNavigationArrows",
-        main_source,
-    )) != 1:
-        print(
-            "main.qml: page-arrow setting must be bound only to Fullscreen",
-            file=sys.stderr,
-        )
-        passed = False
-    if "visible: root.showPageNavigationArrows" in overlay_source:
-        print(
-            "PunchiMenu Fullscreen page arrows: the display setting must not "
-            "remove the button geometry",
-            file=sys.stderr,
-        )
-        passed = False
-    visual_only_arrow_contract = (
-        (
-            "enabled: root.showPageNavigationArrows",
-            2,
-            "disabled hidden interaction",
-        ),
-        (
-            "opacity: !root.showPageNavigationArrows",
-            2,
-            "opacity-only hiding",
-        ),
-        (
-            "focusPolicy: root.showPageNavigationArrows",
-            2,
-            "hidden focus exclusion",
-        ),
-        (
-            "Accessible.ignored: !root.showPageNavigationArrows",
-            2,
-            "hidden accessibility exclusion",
-        ),
-        (
-            "anchors.leftMargin: root.applicationGridHorizontalInset",
-            2,
-            "stable left grid inset",
-        ),
-        (
-            "anchors.rightMargin: root.applicationGridHorizontalInset",
-            2,
-            "stable right grid inset",
-        ),
-        (
-            "function alignCurrentPage()",
-            1,
-            "page alignment helper",
-        ),
+    page_navigation_contract = (
+        ("function alignCurrentPage()", 1, "page alignment helper"),
         (
             "pagesView.positionViewAtIndex(safePage, ListView.Beginning)",
             1,
             "page-boundary restoration",
         ),
-        (
-            "onShowPageNavigationArrowsChanged: Qt.callLater(function()",
-            1,
-            "reactive page realignment",
-        ),
     )
-    for marker, expected_count, description in visual_only_arrow_contract:
+    for marker, expected_count, description in page_navigation_contract:
         if overlay_source.count(marker) != expected_count:
             print(
-                "PunchiMenu Fullscreen page arrows: expected "
+                "PunchiMenu Fullscreen page navigation: expected "
                 f"{expected_count} occurrence(s) of {description}: {marker}",
                 file=sys.stderr,
             )
             passed = False
-    for button_id in ("previousPageButton", "nextPageButton"):
-        button_start = overlay_source.find(f"id: {button_id}")
-        button_contract = overlay_source[button_start:button_start + 1800]
-        if button_start < 0 or (
-            "visible: root.applicationViewActive && root.pageCount > 1"
-            not in button_contract
-        ):
+    for removed_marker in (
+        "previousPageButton",
+        "nextPageButton",
+        "showPageNavigationArrows",
+    ):
+        if removed_marker in overlay_source:
             print(
-                "PunchiMenu Fullscreen page arrows: button geometry must "
-                f"remain stable while hidden: {button_id}",
+                "PunchiMenu Fullscreen page navigation: the page arrows were "
+                f"removed: {removed_marker}",
                 file=sys.stderr,
             )
             passed = False
-    if normal_source.count("showPageNavigationArrows") != 0:
-        print(
-            "PunchiMenuNormal.qml: fullscreen page-arrow setting leaked into "
-            "Normal mode",
-            file=sys.stderr,
-        )
-        passed = False
     close_button_position_contract = (
         (
             config_items_source,
@@ -1172,9 +1073,23 @@ def main() -> int:
                 file=sys.stderr,
             )
             passed = False
-    if overlay_source.count("selected: appDelegate.highlighted") != 2:
+    pointer_emphasis_contract = (
+        "property bool pointerEmphasis: true",
+        "root.pointerEmphasis = false",
+        "root.pointerEmphasis = true",
+    )
+    for marker in pointer_emphasis_contract:
+        if marker not in overlay_source:
+            print(
+                "PunchiMenu Fullscreen: missing pointer-emphasis contract: "
+                f"{marker}",
+                file=sys.stderr,
+            )
+            passed = False
+    if overlay_source.count("&& !root.pointerEmphasis)") != 2:
         print(
-            "PunchiMenu Fullscreen: wheel hover must restore both folder and application borders immediately",
+            "PunchiMenu Fullscreen: the pointer must paint both folder and "
+            "application highlights without their selection frame",
             file=sys.stderr,
         )
         passed = False
@@ -1405,7 +1320,6 @@ def main() -> int:
         "fullScreenBlurEnabled",
         "fullScreenBackgroundOpacityPercent",
         "showDistributionName",
-        "showPageNavigationArrows",
         "showApplicationLabels",
         "sortApplicationsAlphabetically",
         "fullScreenApplicationOrder",
@@ -1648,20 +1562,12 @@ def main() -> int:
         '? "view-grid" : "configure"',
         "PlasmaCore.ToolTipArea {",
         "mainText: configureButton.text",
-        "mainText: previousPageButton.text",
-        "mainText: nextPageButton.text",
         "spacing: Math.max(1, Math.round(root.pageIndicatorDotDiameter * 0.5))",
         "signal configureRequested()",
         'i18nc("@action:button", "Page %1 of %2"',
         'i18nc("@placeholder", "Search applications…")',
         "anchors.leftMargin: root.applicationGridHorizontalInset",
         "anchors.rightMargin: root.applicationGridHorizontalInset",
-        'icon.name: "go-previous-symbolic"',
-        'icon.name: "go-next-symbolic"',
-        'i18nc("@action:button", "Previous page")',
-        'i18nc("@action:button", "Next page")',
-        "onClicked: root.requestPageStep(-1)",
-        "onClicked: root.requestPageStep(1)",
         "property real wheelPageAccumulator: 0",
         "property bool wheelGestureCommitted: false",
         "function handlePageWheel(wheel)",
@@ -2421,7 +2327,7 @@ def main() -> int:
             file=sys.stderr,
         )
         passed = False
-    if overlay_source.count("PlasmaCore.ToolTipArea {") < 7:
+    if overlay_source.count("PlasmaCore.ToolTipArea {") < 6:
         print(
             "PunchiMenuOverlay.qml: every fullscreen action tooltip must use a Plasma tooltip window",
             file=sys.stderr,

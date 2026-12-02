@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Punchi Dock Remastered 0.9.7.84\n"
 "Report-Msgid-Bugs-To: https://github.com/PunchiSoft/punchi-dock-remastered/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 17:57-0300\n"
+"POT-Creation-Date: 2026-12-01 15:44-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -161,7 +161,7 @@ msgid_plural "%1 devices connected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/components/DockItemsController.qml:1223
+#: contents/ui/components/DockItemsController.qml:1222
 #: contents/ui/config/ConfigItems.qml:736
 msgctxt "@info:status"
 msgid "%1 is already in %2."
@@ -182,7 +182,7 @@ msgctxt "@info:accessible"
 msgid "%1 is updated automatically and cannot accept applications"
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1228
+#: contents/ui/components/DockItemsController.qml:1227
 #: contents/ui/config/ConfigItems.qml:741
 msgctxt "@info:status"
 msgid ""
@@ -228,7 +228,7 @@ msgid_plural "%1 more in %2"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/main.qml:4081
+#: contents/ui/main.qml:4076
 msgid "%1 more window group"
 msgid_plural "%1 more window groups"
 msgstr[0] ""
@@ -296,23 +296,23 @@ msgid_plural "%1 unread notifications"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/components/DockItemsController.qml:1219
+#: contents/ui/components/DockItemsController.qml:1218
 #: contents/ui/config/ConfigItems.qml:732
 msgctxt "@info:status"
 msgid "%1 was added to %2."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1169
+#: contents/ui/components/DockItemsController.qml:1168
 msgctxt "@info:status"
 msgid "%1 was moved on the Dock."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1166
+#: contents/ui/components/DockItemsController.qml:1165
 msgctxt "@info:status"
 msgid "%1 was pinned to the Dock."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1172
+#: contents/ui/components/DockItemsController.qml:1171
 msgctxt "@info:status"
 msgid "%1 was removed from the Dock."
 msgstr ""
@@ -323,7 +323,7 @@ msgid "%1 will return to the main list. The application will not be deleted."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:104
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:230
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:275
 msgctxt "@info:status %1 is the result and %2 is seconds remaining"
 msgid "%1 · %2 s"
 msgstr ""
@@ -344,9 +344,9 @@ msgid "%1 — %2 — %3"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuCompactSettingsView.qml:120
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:176
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:331
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:369
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:175
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:321
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:359
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:162
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:306
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:438
@@ -659,17 +659,17 @@ msgid ""
 "becomes unreachable."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1178
+#: contents/ui/components/DockItemsController.qml:1177
 msgctxt "@info:status"
 msgid "A desktop shortcut for %1 already exists."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1175
+#: contents/ui/components/DockItemsController.qml:1174
 msgctxt "@info:status"
 msgid "A desktop shortcut for %1 was created."
 msgstr ""
 
-#: contents/ui/main.qml:2352
+#: contents/ui/main.qml:2347
 msgctxt "@info:status"
 msgid "A file location is too long to open safely."
 msgstr ""
@@ -766,8 +766,8 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:426
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:942
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:974
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:551
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:583
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:598
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:630
 msgctxt "@action:inmenu"
 msgid "Add to Desktop"
 msgstr ""
@@ -775,8 +775,8 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:418
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:934
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:966
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:543
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:575
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:590
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:622
 msgctxt "@action:inmenu"
 msgid "Add to Favorites"
 msgstr ""
@@ -912,12 +912,12 @@ msgstr ""
 msgid "Allow scrolling in the fan"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:39
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:38
 msgctxt "@option:application-order"
 msgid "Alphabetical"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:259
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:258
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:402
 msgid ""
 "Alphabetical sorting is active. Application positions cannot be changed "
@@ -938,7 +938,7 @@ msgstr ""
 msgid "Always visible"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:224
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:223
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:356
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:380
 msgid ""
@@ -992,7 +992,7 @@ msgstr ""
 
 #: contents/ui/components/DockItem.qml:1668
 #: contents/ui/components/DockItem.qml:1675
-#: contents/ui/components/DockItemsController.qml:1139
+#: contents/ui/components/DockItemsController.qml:1138
 #: contents/ui/components/FolderFanView.qml:846
 #: contents/ui/components/FolderPopup.qml:1139
 #: contents/ui/config/code/itemTypeCatalog.js:45
@@ -1023,16 +1023,16 @@ msgstr ""
 msgid "Application category"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:381
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:371
 msgid "Application columns per page in the full screen menu"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:376
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:366
 msgid "Application columns per page:"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:98
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:224
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:269
 msgctxt "@info:status"
 msgid "Application could not be opened: %1"
 msgstr ""
@@ -1047,41 +1047,41 @@ msgid "Application folder"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1533
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:379
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:426
 msgctxt "@info:status"
 msgid "Application folder change undone."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1532
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:378
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:425
 msgctxt "@info:status"
 msgid "Application folder updated."
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:301
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:291
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:408
 msgid "Application grid icon scale:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:207
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:206
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:193
 msgid "Application labels:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:241
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:240
 msgid "Application order"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:235
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:234
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:388
 msgid "Application order:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:393
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:383
 msgid "Application rows per page in the full screen menu"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:388
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:378
 msgid "Application rows per page:"
 msgstr ""
 
@@ -1319,12 +1319,12 @@ msgstr ""
 msgid "Back to window previews"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:119
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:118
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:105
 msgid "Background and legibility"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:125
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:124
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:111
 #: contents/ui/config/ConfigFolderPopups.qml:319
 #: contents/ui/config/ConfigMenus.qml:336
@@ -1335,7 +1335,7 @@ msgstr ""
 msgid "Background frame:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:146
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:145
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:132
 #: contents/ui/config/ConfigFolderPopups.qml:283
 #: contents/ui/config/ConfigMenus.qml:300
@@ -1452,7 +1452,7 @@ msgstr ""
 msgid "Building native integration..."
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:43
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:42
 msgctxt "@option:application-order"
 msgid "By categories"
 msgstr ""
@@ -1521,7 +1521,7 @@ msgstr ""
 msgid "Categories:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:258
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:257
 msgid ""
 "Category grouping is active. Applications are sorted alphabetically within "
 "each category. Manual positions cannot be changed, but drag and drop remains "
@@ -1555,19 +1555,19 @@ msgstr ""
 msgid "Centered wave"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:99
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:98
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:85
 msgctxt "@info"
 msgid "Changes are saved immediately."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1435
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1304
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1348
 msgctxt "@info"
 msgid "Changes could not be saved."
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:158
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:157
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:144
 msgid ""
 "Changes only the menu background opacity; text and icons remain fully opaque."
@@ -1577,7 +1577,7 @@ msgstr ""
 msgid "Changes pending"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:351
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:341
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:458
 msgid ""
 "Changes the icon size in the reserved Favorites section in both menu modes."
@@ -1729,7 +1729,7 @@ msgstr ""
 msgid "Choose icon"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:242
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:241
 msgid ""
 "Choose manual order, alphabetical order, or grouping by KDE application "
 "categories."
@@ -1799,7 +1799,7 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1982
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2027
 msgctxt "@action:button"
 msgid "Clear search"
 msgstr ""
@@ -1823,7 +1823,7 @@ msgstr ""
 #: contents/ui/components/controlcenter/ControlCenterOverlay.qml:511
 #: contents/ui/components/punchimenu/PunchiMenuFolderView.qml:209
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1960
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1746
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1791
 msgctxt "@action:button"
 msgid "Close"
 msgstr ""
@@ -1834,11 +1834,11 @@ msgid_plural "Close all %1 windows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:288
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:278
 msgid "Close button position"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:282
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:272
 msgid "Close button:"
 msgstr ""
 
@@ -1858,7 +1858,7 @@ msgid "Close window group list"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:3509
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3471
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3421
 msgctxt "@info:accessible"
 msgid "Closes automatically"
 msgstr ""
@@ -1927,7 +1927,7 @@ msgctxt "@title:window"
 msgid "Configure Control Center"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:188
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:187
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:174
 msgctxt "@action:button opens system settings"
 msgid "Configure Desktop Effects…"
@@ -1946,7 +1946,7 @@ msgid "Configure Punchi Dock…"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1752
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2079
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2124
 #: contents/ui/config/code/configItemsWorkflowHelper.js:405
 #: contents/ui/config/components/PunchiMenuDialog.qml:32
 msgid "Configure PunchiMenu"
@@ -2067,7 +2067,7 @@ msgctxt "@option:recent-applications"
 msgid "Container"
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1215
+#: contents/ui/components/DockItemsController.qml:1214
 msgctxt "@title"
 msgid "Container"
 msgstr ""
@@ -2185,7 +2185,7 @@ msgid "Create"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:925
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:534
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:581
 msgctxt "@action:inmenu"
 msgid "Create Folder…"
 msgstr ""
@@ -2483,7 +2483,7 @@ msgid "Dissolve"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:994
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:603
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:650
 msgctxt "@action:inmenu"
 msgid "Dissolve Folder…"
 msgstr ""
@@ -2493,7 +2493,7 @@ msgctxt "@title"
 msgid "Dissolve folder"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:264
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:263
 msgid "Distribution label:"
 msgstr ""
 
@@ -2941,12 +2941,12 @@ msgid "Fast Mode"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2954
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3023
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2970
 msgctxt "@title:section"
 msgid "Favorites"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:338
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:328
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:445
 msgid "Favorites icon scale:"
 msgstr ""
@@ -3301,8 +3301,8 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuFolderView.qml:282
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2505
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:3147
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2358
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3211
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2401
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3161
 msgctxt "@info:accessibility"
 msgid "Hidden from the application listing"
 msgstr ""
@@ -3323,14 +3323,14 @@ msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:947
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:979
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:556
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:588
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:603
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:635
 msgctxt "@action:inmenu"
 msgid "Hide from listing"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1904
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2022
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2067
 msgctxt "@action:button"
 msgid "Hide hidden applications"
 msgstr ""
@@ -3343,7 +3343,7 @@ msgstr ""
 msgid "Horizontal"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:217
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:216
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:344
 #: contents/ui/config/ConfigMouse.qml:92
 msgid "Hover animation:"
@@ -3712,7 +3712,7 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:29
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:28
 msgctxt "@option:close-button-position"
 msgid "Left"
 msgstr ""
@@ -3780,7 +3780,7 @@ msgid "Loaded file, but JSON is invalid: %1"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2914
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2906
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2855
 msgctxt "@info:status"
 msgid "Loading applications…"
 msgstr ""
@@ -3877,7 +3877,7 @@ msgctxt "@item:inlistbox Grid arrangement"
 msgid "Manual"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:35
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:34
 msgctxt "@option:application-order"
 msgid "Manual"
 msgstr ""
@@ -3891,12 +3891,12 @@ msgstr ""
 msgid "Maximize window"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:405
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:395
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:488
 msgid "Maximum application columns inside folders"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:417
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:407
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:500
 msgid "Maximum application rows inside folders"
 msgstr ""
@@ -3905,12 +3905,12 @@ msgstr ""
 msgid "Maximum dynamic groups shown in the dock"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:400
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:390
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:483
 msgid "Maximum folder columns:"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:412
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:402
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:495
 msgid "Maximum folder rows:"
 msgstr ""
@@ -4159,7 +4159,7 @@ msgid "Move to Desktop"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:928
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:537
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:584
 msgctxt "@action:inmenu"
 msgid "Move to Folder…"
 msgstr ""
@@ -4271,11 +4271,6 @@ msgstr ""
 msgid "Next month"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2848
-msgctxt "@action:button"
-msgid "Next page"
-msgstr ""
-
 #: contents/ui/components/MediaDockItem.qml:656
 #: contents/ui/components/MediaTransportControls.qml:113
 msgctxt "@action:button"
@@ -4328,13 +4323,13 @@ msgid "No applications are playing or recording audio"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2916
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2908
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2857
 msgctxt "@info:status"
 msgid "No applications match your search."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2917
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2909
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2858
 msgctxt "@info:status"
 msgid "No applications were found in this category."
 msgstr ""
@@ -4368,7 +4363,7 @@ msgid ""
 "available."
 msgstr ""
 
-#: contents/ui/main.qml:2338
+#: contents/ui/main.qml:2333
 msgctxt "@info:status"
 msgid "No local files were found in this drop."
 msgstr ""
@@ -4560,7 +4555,7 @@ msgstr ""
 msgid "Only applies when this dock item starts a closed application."
 msgstr ""
 
-#: contents/ui/main.qml:2349
+#: contents/ui/main.qml:2344
 msgctxt "@info:status"
 msgid "Only local files can be opened with an application."
 msgstr ""
@@ -4697,7 +4692,7 @@ msgctxt "@action:context"
 msgid "Open in File Manager"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:427
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:417
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:672
 msgctxt "@action:button"
 msgid "Open mode and icon settings…"
@@ -4830,13 +4825,9 @@ msgstr ""
 msgid "Over the Plasma background"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3372
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3322
 msgctxt "@action:button"
 msgid "Page %1 of %2"
-msgstr ""
-
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:273
-msgid "Page navigation:"
 msgstr ""
 
 #: contents/ui/components/controlcenter/ControlCenterBluetoothPage.qml:42
@@ -4956,8 +4947,8 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:423
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:939
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:971
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:548
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:580
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:595
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:627
 msgctxt "@action:inmenu"
 msgid "Pin to Dock"
 msgstr ""
@@ -5099,11 +5090,6 @@ msgstr ""
 msgid "Previous month"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2797
-msgctxt "@action:button"
-msgid "Previous page"
-msgstr ""
-
 #: contents/ui/components/MediaDockItem.qml:603
 #: contents/ui/components/MediaTransportControls.qml:68
 msgctxt "@action:button"
@@ -5171,12 +5157,12 @@ msgctxt "@title"
 msgid "PunchiMenu"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:350
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:340
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:457
 msgid "PunchiMenu Favorites icon scale"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:203
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:202
 msgctxt "@option:punchimenu-mode"
 msgid "PunchiMenu Full screen"
 msgstr ""
@@ -5186,18 +5172,18 @@ msgctxt "@option:punchimenu-mode"
 msgid "PunchiMenu Normal"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:92
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:91
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:78
 msgctxt "@title"
 msgid "PunchiMenu Settings"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:313
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:303
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:420
 msgid "PunchiMenu application icon scale"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:157
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:156
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:143
 msgid "PunchiMenu background opacity"
 msgstr ""
@@ -5206,7 +5192,7 @@ msgstr ""
 msgid "PunchiMenu display mode"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:223
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:222
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:355
 msgid "PunchiMenu hover animation"
 msgstr ""
@@ -5220,7 +5206,7 @@ msgid "PunchiMenu panel distance"
 msgstr ""
 
 #: contents/ui/components/DockItem.qml:42
-#: contents/ui/components/DockItemsController.qml:1579
+#: contents/ui/components/DockItemsController.qml:1578
 msgctxt "@title"
 msgid "Quick Note"
 msgstr ""
@@ -5254,7 +5240,7 @@ msgstr ""
 msgid "Recent applications"
 msgstr ""
 
-#: contents/ui/components/DockItem.qml:55 contents/ui/main.qml:488
+#: contents/ui/components/DockItem.qml:55 contents/ui/main.qml:485
 msgctxt "@title"
 msgid "Recent applications"
 msgstr ""
@@ -5323,8 +5309,8 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:422
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:938
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:970
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:547
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:579
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:594
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:626
 msgctxt "@action:inmenu"
 msgid "Remove from Dock"
 msgstr ""
@@ -5332,14 +5318,14 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:417
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:933
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:965
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:542
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:574
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:589
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:621
 msgctxt "@action:inmenu"
 msgid "Remove from Favorites"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:961
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:570
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:617
 msgctxt "@action:inmenu"
 msgid "Remove from Folder…"
 msgstr ""
@@ -5376,7 +5362,7 @@ msgid "Rename"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:990
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:599
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:646
 msgctxt "@action:inmenu"
 msgid "Rename Folder…"
 msgstr ""
@@ -5427,7 +5413,7 @@ msgid ""
 "provides it."
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:129
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:128
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:115
 msgid "Requests the desktop blur effect for the selected PunchiMenu mode."
 msgstr ""
@@ -5504,7 +5490,7 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:25
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:24
 msgctxt "@option:close-button-position"
 msgid "Right"
 msgstr ""
@@ -5577,13 +5563,13 @@ msgid "Scroll categories right"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:2985
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3052
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2999
 msgctxt "@action:button"
 msgid "Scroll favorites left"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:3282
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3318
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3268
 msgctxt "@action:button"
 msgid "Scroll favorites right"
 msgstr ""
@@ -5600,7 +5586,7 @@ msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuCompact.qml:595
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1713
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1922
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1967
 msgctxt "@label"
 msgid "Search applications"
 msgstr ""
@@ -5611,7 +5597,7 @@ msgid "Search applications…"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1712
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1921
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1966
 msgctxt "@placeholder"
 msgid "Search applications…"
 msgstr ""
@@ -5741,7 +5727,7 @@ msgstr ""
 msgid "Show active windows in the dock"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:208
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:207
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:194
 msgid "Show application names"
 msgstr ""
@@ -5752,8 +5738,8 @@ msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1751
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1811
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2078
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2127
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2123
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2172
 msgctxt "@action:button"
 msgid "Show applications"
 msgstr ""
@@ -5770,7 +5756,7 @@ msgstr ""
 msgid "Show date information"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:265
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:264
 msgid "Show distribution name in full screen"
 msgstr ""
 
@@ -5788,15 +5774,15 @@ msgid "Show folder name header at top of popups"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1905
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2023
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2068
 msgctxt "@action:button"
 msgid "Show hidden applications"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:946
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:978
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:555
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:587
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:602
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:634
 msgctxt "@action:inmenu"
 msgid "Show in listing"
 msgstr ""
@@ -5822,10 +5808,6 @@ msgstr ""
 msgid "Show only windows from the dock's screen"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:274
-msgid "Show page navigation arrows"
-msgstr ""
-
 #: contents/ui/config/components/RecentApplicationsSettings.qml:59
 msgctxt "@option:check"
 msgid "Show recent applications"
@@ -5836,7 +5818,7 @@ msgid "Show reflections below dock items"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1812
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2128
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2173
 msgctxt "@action:button"
 msgid "Show session actions"
 msgstr ""
@@ -5878,7 +5860,7 @@ msgstr ""
 msgid "Show week numbers"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:211
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:210
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:197
 msgid ""
 "Shows application names below their icons in the application grid and "
@@ -6102,8 +6084,8 @@ msgstr ""
 msgid "Text shadows:"
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1187
-#: contents/ui/components/DockItemsController.qml:1241
+#: contents/ui/components/DockItemsController.qml:1186
+#: contents/ui/components/DockItemsController.qml:1240
 msgctxt "@info:status"
 msgid "The Dock configuration could not be saved."
 msgstr ""
@@ -6118,7 +6100,7 @@ msgstr ""
 msgid "The application action could not be found."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1245
+#: contents/ui/components/DockItemsController.qml:1244
 msgctxt "@info:status"
 msgid "The application could not be added to the container."
 msgstr ""
@@ -6127,7 +6109,7 @@ msgstr ""
 msgid "The application could not be found."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1184
+#: contents/ui/components/DockItemsController.qml:1183
 msgctxt "@info:status"
 msgid "The application could not be resolved."
 msgstr ""
@@ -6135,14 +6117,14 @@ msgstr ""
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:452
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:484
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1540
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:385
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:896
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:928
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:432
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:943
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:975
 msgctxt "@info:status"
 msgid "The application folder could not be updated."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1181
+#: contents/ui/components/DockItemsController.qml:1180
 msgctxt "@info:status"
 msgid "The application identity is ambiguous."
 msgstr ""
@@ -6152,7 +6134,7 @@ msgctxt "@info"
 msgid "The application layout changed. Review it and try again."
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:140
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:139
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:126
 msgid ""
 "The background will use KWin blur when available. The selected opacity "
@@ -6183,22 +6165,22 @@ msgid ""
 "used."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1194
+#: contents/ui/components/DockItemsController.qml:1193
 msgctxt "@info:status"
 msgid "The desktop folder is not available."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1201
+#: contents/ui/components/DockItemsController.qml:1200
 msgctxt "@info:status"
 msgid "The desktop shortcut could not be written."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1197
+#: contents/ui/components/DockItemsController.qml:1196
 msgctxt "@info:status"
 msgid "The desktop shortcut permissions could not be set."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1191
+#: contents/ui/components/DockItemsController.qml:1190
 msgctxt "@info:status"
 msgid "The desktop shortcut source is not safe."
 msgstr ""
@@ -6223,22 +6205,22 @@ msgid ""
 "appearance here."
 msgstr ""
 
-#: contents/ui/main.qml:2346
+#: contents/ui/main.qml:2341
 msgctxt "@info:status"
 msgid "The drop contains an invalid local file location."
 msgstr ""
 
-#: contents/ui/main.qml:2355
+#: contents/ui/main.qml:2350
 msgctxt "@info:status"
 msgid "The dropped file list is too large to open safely."
 msgstr ""
 
-#: contents/ui/main.qml:2360
+#: contents/ui/main.qml:2355
 msgctxt "@info:status"
 msgid "The dropped files could not be opened."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1233
+#: contents/ui/components/DockItemsController.qml:1232
 #: contents/ui/config/ConfigItems.qml:749
 msgctxt "@info:status"
 msgid "The dropped launcher could not be resolved safely."
@@ -6270,7 +6252,7 @@ msgid "The folder updates on its own. Loading it is not needed."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:259
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:442
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:489
 msgctxt "@info:status"
 msgid "The last folder change could not be undone."
 msgstr ""
@@ -6314,7 +6296,7 @@ msgid ""
 "area of dock items."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1204
+#: contents/ui/components/DockItemsController.qml:1203
 msgctxt "@info:status"
 msgid "The requested application action could not be completed."
 msgstr ""
@@ -6377,7 +6359,7 @@ msgstr ""
 msgid "The spectrum is drawn over the Plasma-themed dock background."
 msgstr ""
 
-#: contents/ui/components/DockItemsController.qml:1237
+#: contents/ui/components/DockItemsController.qml:1236
 #: contents/ui/config/ConfigItems.qml:746
 msgctxt "@info:status"
 msgid "The target container changed before the application could be added."
@@ -6413,13 +6395,13 @@ msgstr ""
 msgid "This action cannot be undone."
 msgstr ""
 
-#: contents/ui/main.qml:2358
+#: contents/ui/main.qml:2353
 msgctxt "@info:status"
 msgid "This application cannot be resolved safely for file opening."
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:1248
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1156
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:1200
 msgctxt "@info:status"
 msgid "This application could not be resolved safely."
 msgstr ""
@@ -6585,7 +6567,7 @@ msgid "Unavailable"
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:3512
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3474
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:3424
 msgctxt "@action:button"
 msgid "Undo Folder Change"
 msgstr ""
@@ -6779,7 +6761,7 @@ msgstr ""
 msgid "Use Plasma theme colors"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:126
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:125
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:112
 #: contents/ui/config/ConfigFolderPopups.qml:320
 msgid "Use background blur when available"
@@ -6799,7 +6781,7 @@ msgid ""
 msgstr ""
 
 #: contents/ui/components/punchimenu/PunchiMenuNormal.qml:3386
-#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2970
+#: contents/ui/components/punchimenu/PunchiMenuOverlay.qml:2917
 msgctxt "@info:user"
 msgid "User"
 msgstr ""
@@ -7041,7 +7023,7 @@ msgstr ""
 msgid "Windows go below"
 msgstr ""
 
-#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:141
+#: contents/ui/components/punchimenu/PunchiMenuFullScreenSettingsView.qml:140
 #: contents/ui/components/punchimenu/PunchiMenuNormalSettingsView.qml:127
 msgid ""
 "Without blur, the background depends on the Plasma theme and the selected "
@@ -7060,7 +7042,7 @@ msgstr ""
 msgid "Write a quick note"
 msgstr ""
 
-#: contents/ui/main.qml:2342
+#: contents/ui/main.qml:2337
 msgctxt "@info:status"
 msgid "You can open up to %1 local files at once."
 msgstr ""
